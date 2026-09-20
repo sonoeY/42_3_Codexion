@@ -72,9 +72,10 @@ void	*monitor(void *arg)
 	return (NULL);
 }
 
-int	main(void)
+int	main(int argc, char **argv)
 {
-	pthread_t	threads[2];
+	// pthread_t	threads[2];
+	pthread_t	*threads;
 	pthread_t	monitor_thread;
 	t_shared	shared;
 	t_worker	workers[2];
@@ -109,4 +110,3 @@ int	main(void)
 
 // コマンドライン引数で要素受け取る必要あり！
 //　処理もカウントだけじゃなくて、コンパイルなどの処理にする必要性がありそうだ
-
