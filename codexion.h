@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/20 22:13:02 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/24 07:16:54 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,30 @@
 
 # include <pthread.h>
 # include <stdio.h>
-# define REQUIRED_PARAMS 9
 
-
-typedef struct s_shared
+typedef struct s_inputs
 {
-	int				count;
-	int				finished;
-	pthread_mutex_t	mutex;
-}	t_shared;
+	int		number_of_coders;
+	int		time_to_burnout;
+	int		time_to_compile;
+	int		time_to_debug;
+	int		time_to_refactor;
+	int		number_of_compiles_required;
+	int		dongle_cooldown;
+	char	*scheduler;
+}	t_inputs;
 
-typedef struct s_coder
-{
-	int			id;
-	t_shared	*shared;
-}	t_coder;
-// list of function
+// typedef struct s_shared
+// {
+// 	int				count;
+// 	int				finished;
+// 	pthread_mutex_t	mutex;
+// }	t_shared;
+
+// typedef struct s_coder
+// {
+// 	int			id;
+// 	t_shared	*shared;
+// }	t_coder;
 
 #endif

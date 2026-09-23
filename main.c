@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/20 22:33:34 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/24 07:16:03 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,34 @@
 
 static int	print_error(int fd);
 
+int	parse_args(int argc, char **argv, t_inputs *inputs)
+{
+	size_t	i;
+	int		temp;
+
+	if (argc != 9)
+		return (1);
+	i = 1;
+	while (i <= 7)
+	{
+		//数字だけか（文字ｘ）| is_digit(argv[i])
+		// intにできるか | temp = atoi(argv[i])
+		//適切な値の範囲かどうか（0より大きいかどうか）| if (temp > 0)
+		i++;
+	}
+	if (!(strcmp(argv[8], "fifo") || strcmp(argv[8], "edf")))
+		return (1);
+	// set argv[8] into *inputs
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
-	// pthread_t	*threads;
-	// pthread_t	monitor_thread;
-	// t_shared	shared;
-	// t_coder		*coders;
-	int				coders_total;
+	t_inputs	*inputs;
 
-	if (argc != REQUIRED_PARAMS)
-		return (print_error(1));
-	// shared->count = argv[1]
-	coders_total = argv[1];
-	printf("%d\n", coders_total);
+	// parse して値を格納し出力する
+	if (!parse_args(argc, argv, &inputs))
+		return (1);
 	return (0);
 }
 
@@ -35,9 +50,3 @@ static int	print_error(int fd)
 	fprintf(stderr, "Error\n");
 	return (fd);
 }
-// fprintf(stdout, "stdout: %p\n", stdout->_IO_read_ptr);
-
-
-// libft使えない
-// 引数をintにセットする必要がある
-// pthread, struct coders etc... 上限数n が引数で渡す仕組み... malloc -> 連結リスト-> 最後free
