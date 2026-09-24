@@ -6,60 +6,41 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/24 09:57:58 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/25 00:45:38 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-// int	ft_isdigit(int c)
-// {
-// 	if ((c >= '0' && c <= '9'))
-// 		return (1);
-// 	else
-// 		return (0);
-// }
-
-int	check_atoi(char *nptr)
+bool	parse_args(int argc, char **argv)
 {
-	int	num;
+	size_t	i;
+	int		num;
 
-	num = 0;
-	num = atoi(nptr);
-	return (num);
+	i = 0;
+	if (argc != 9)
+		return (false);
+	i++;
+	while (i <= 7)
+	{
+		num = check_convert_num(argv[i]);
+		if (num <= 0)
+			return (false);
+
+		i++;
+	}
+	if (!(strcmp(argv[8], "fifo") == 0 || strcmp(argv[8], "edf") == 0))
+		return (false);
+	printf("arg[%zu]: %s\n", i, argv[i]);
+	return (true);
 }
-
-// int	parse_args(int argc, char **argv)
-// {
-// 	size_t	i;
-// 	int		temp;
-
-// 	if (argc != 9)
-// 		return (1);
-// 	i = 1;
-// 	while (i <= 7)
-// 	{
-// 		//数字だけか（文字ｘ）| is_digit(argv[i])
-// 		// intにできるか | temp = atoi(argv[i])
-// 		//適切な値の範囲かどうか（0より大きいかどうか）| if (temp <= 0)
-// 		temp = check_atoi(argv[i]);
-// 		printf("arg[%zu]: %d\n", i, temp);
-// 		i++;
-// 	}
-// 	if (!(strcmp(argv[8], "fifo") == 0 || strcmp(argv[8], "edf") == 0))
-// 		return (1);
-// 	// set argv[8] into *inputs
-// 	return (0);
-// }
 
 int	main(int argc, char **argv)
 {
-	// size_t	i;
-	int		temp;
-
-	if (argc != 2)
+	if (!parse_args(argc, argv))
+	{
+		printf("Error\n");
 		return (1);
-	temp = check_atoi(argv[1]);
-	printf("arg[1]: %d\n", temp);
+	}
 	return (0);
 }
