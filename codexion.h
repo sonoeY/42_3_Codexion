@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/24 09:54:58 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/24 22:18:57 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include <pthread.h>
 # include <stdlib.h>
+# include <stdbool.h>
+# include <string.h>
 # include <stdio.h>
 
 // typedef struct s_args
@@ -54,7 +56,13 @@ typedef enum e_args
 // 	t_shared	*shared;
 // }	t_coder;
 
-int	parse_args(int argc, char **argv);
+bool	parse_args(int argc, char **argv);
+
+int		ft_atoi_strict(const char *nptr);
+
+bool	ft_isdigit(int c);
+int		ft_isspace(int c);
+
 // int	ft_isdigit(int c);
 
 #endif
