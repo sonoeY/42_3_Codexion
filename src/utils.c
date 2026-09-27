@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/24 22:09:42 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/27 21:22:28 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,4 @@ bool	ft_isdigit(int c)
 		return (true);
 	else
 		return (false);
-}
-
-int	ft_isspace(int c)
-{
-	if ((c >= '\t' && c <= '\r') || c == ' ')
-		return (1);
-	return (0);
 }

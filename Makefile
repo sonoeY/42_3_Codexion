@@ -1,10 +1,10 @@
 NAME = codexion
-SRCS = main.c \
-		parse.c \
-		utils.c
+INC	= -I.
+SRCS = src/main.c \
+		src/parse.c \
+		src/utils.c
 OBJS = $(SRCS:.c=.o)
 FLAG = -Wall -Wextra -Werror -pthread
-# FLAG = -Wall -Wextra -Werror
 
 .PHONY: all clean fclean
 
@@ -14,7 +14,7 @@ $(NAME): $(OBJS)
 	cc $(FLAG) $(OBJS) -o $(NAME)
 
 %.o: %.c
-	cc $(FLAG) -c $< -o $@
+	cc $(FLAG) $(INC) -c $< -o $@
 
 clean:
 	rm -rf $(OBJS)
