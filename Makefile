@@ -1,5 +1,7 @@
 NAME = codexion
-SRCS = parse.c ft_atoi_strict.c utils.c
+SRCS = main.c \
+		parse.c \
+		utils.c
 OBJS = $(SRCS:.c=.o)
 FLAG = -Wall -Wextra -Werror -pthread
 # FLAG = -Wall -Wextra -Werror

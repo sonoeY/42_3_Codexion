@@ -6,39 +6,70 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/27 19:33:42 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/27 21:18:53 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-unsigned int	check_convert_num(char *str);
-static bool		is_digit_only(const char *nptr);
+static int	check_convert_num(char *str);
+static bool	is_digit_only(const char *nptr);
+static void	store_num_args(size_t i, int value, t_args_value *args);
+static void	store_str_args(size_t i, char *value, t_args_value *args);
 
-bool	parse_args(int argc, char **argv)
+bool	parse_store_args(int argc, char **argv, t_args_value *args)
 {
 	size_t	i;
 	int		num;
 
-	i = 0;
 	if (argc != 9)
 		return (false);
-	i++;
-	while (i <= 7)
+	i = NUM_CODERS;
+	while (i <= DOGLE_COOLDOWN)
 	{
 		num = check_convert_num(argv[i]);
 		if (num <= 0)
 			return (false);
-
+		store_num_args(i, num, args);
 		i++;
 	}
-	if (!(strcmp(argv[8], "fifo") == 0 || strcmp(argv[8], "edf") == 0))
+	if (!(strcmp(argv[SCHEDULER], "fifo") == 0
+			|| strcmp(argv[SCHEDULER], "edf") == 0))
 		return (false);
-	// printf("arg[%zu]: %s\n", i, argv[i]);
+	store_str_args(i, argv[SCHEDULER], args);
 	return (true);
 }
 
-unsigned int	check_convert_num(char *str)
+//store argv 8
+static void	store_str_args(size_t i, char *value, t_args_value *args)
+{
+	if (i == SCHEDULER)
+		args->scheduler = value;
+	return ;
+}
+
+//store argv 1-7
+static void	store_num_args(size_t i, int value, t_args_value *args)
+{
+	if (i == NUM_CODERS)
+		args->number_of_coders = value;
+	if (i == TIME_BURNOUT)
+		args->time_to_burnout = value;
+	if (i == TIME_COMPILE)
+		args->time_to_compile = value;
+	if (i == TIME_DEBUG)
+		args->time_to_debug = value;
+	if (i == TIME_REFACTOR)
+		args->time_to_refactor = value;
+	if (i == REQUIRED_COMPILES)
+		args->number_of_compiles_required = value;
+	if (i == DOGLE_COOLDOWN)
+		args->dongle_cooldown = value;
+	return ;
+}
+
+// (return) positive -> converted integer | 0 or negative -> 0
+static int	check_convert_num(char *str)
 {
 	unsigned int	num;
 
@@ -52,7 +83,7 @@ unsigned int	check_convert_num(char *str)
 
 }
 
-// check the str has digit only. null, on error -> false
+// check the str has digit only. (return) null only or other char -> false
 static bool	is_digit_only(const char *nptr)
 {
 	int	i;
@@ -67,15 +98,4 @@ static bool	is_digit_only(const char *nptr)
 		i++;
 	}
 	return (true);
-}
-
-
-int	main(int argc, char **argv)
-{
-	if (!parse_args(argc, argv))
-	{
-		printf("Error\n");
-		return (1);
-	}
-	return (0);
 }
