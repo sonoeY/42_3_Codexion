@@ -6,11 +6,14 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/25 00:45:38 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/27 19:33:42 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+unsigned int	check_convert_num(char *str);
+static bool		is_digit_only(const char *nptr);
 
 bool	parse_args(int argc, char **argv)
 {
@@ -31,9 +34,41 @@ bool	parse_args(int argc, char **argv)
 	}
 	if (!(strcmp(argv[8], "fifo") == 0 || strcmp(argv[8], "edf") == 0))
 		return (false);
-	printf("arg[%zu]: %s\n", i, argv[i]);
+	// printf("arg[%zu]: %s\n", i, argv[i]);
 	return (true);
 }
+
+unsigned int	check_convert_num(char *str)
+{
+	unsigned int	num;
+
+	num = 0;
+	if (!is_digit_only(str))
+	{
+		return (num);
+	}
+	num = atoi(str);
+	return (num);
+
+}
+
+// check the str has digit only. null, on error -> false
+static bool	is_digit_only(const char *nptr)
+{
+	int	i;
+
+	i = 0;
+	if (!nptr[i])
+		return (false);
+	while (nptr[i])
+	{
+		if (!ft_isdigit(nptr[i]))
+			return (false);
+		i++;
+	}
+	return (true);
+}
+
 
 int	main(int argc, char **argv)
 {
