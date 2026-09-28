@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/27 21:19:09 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/09/29 04:05:47 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,10 @@ int	main(int argc, char **argv)
 {
 	t_args_value	args;
 
-	// parse して値を格納
 	if (!parse_store_args(argc, argv, &args))
 		return (print_parse_error(EXIT_FAILURE));
-	// print_dataset(&args);
+	//algo-only one person
+	
 	return (EXIT_SUCCESS);
 }
 
