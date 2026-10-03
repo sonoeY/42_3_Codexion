@@ -1,42 +1,43 @@
-// #include <pthread.h>
-// #include <stdio.h>
-// #include <string.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <string.h>
 
-// static void	*worker(void *arg)
-// {
-// 	int	*value;
+static void	*worker(void *arg)
+{
+	int	*value;
+	// void *でアドレスを受け取るー＞適切な型にキャストして操作する。
+	value = (int *)arg;
+	*value += 10;
+	return (arg);
+}
 
-// 	value = (int *)arg;
-// 	*value += 10;
-// 	return (arg);
-// }
+int	main(void)
+{
+	pthread_t	thread;
+	int			value;
+	int			ret;
+	void		*result;
 
-// int	main(void)
-// {
-// 	pthread_t	thread;
-// 	int			value;
-// 	int			ret;
-// 	void		*result;
-
-// 	value = 32;
-// 	printf("PASS: value = %d\n", value);
-// 	ret = pthread_create(&thread, NULL, worker, &value);
-// 	if (ret != 0)
-// 	{
-// 		fprintf(stderr, "pthread_create: %s\n", strerror(ret));
-// 		return (1);
-// 	}
-// 	ret = pthread_join(thread, &result);
-// 	if (ret != 0)
-// 	{
-// 		fprintf(stderr, "pthread_join: %s\n", strerror(ret));
-// 		return (1);
-// 	}
-// 	if (value != 42 || result != &value)
-// 	{
-// 		fprintf(stderr, "FAIL\n");
-// 		return (1);
-// 	}
-// 	printf("PASS: value = %d\n", value);
-// 	return (0);
-// }
+	value = 32;
+	printf("PASS: value = %d\n", value);
+	// 4つ目の引数は１つのみ受け取られる。
+	ret = pthread_create(&thread, NULL, worker, &value);
+	if (ret != 0)
+	{
+		fprintf(stderr, "pthread_create: %s\n", strerror(ret));
+		return (1);
+	}
+	ret = pthread_join(thread, &result);
+	if (ret != 0)
+	{
+		fprintf(stderr, "pthread_join: %s\n", strerror(ret));
+		return (1);
+	}
+	if (value != 42 || result != &value)
+	{
+		fprintf(stderr, "FAIL\n");
+		return (1);
+	}
+	printf("PASS: value = %d\n", value);
+	return (0);
+}
