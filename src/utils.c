@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/27 21:22:28 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/04 03:16:41 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,5 @@
 
 bool	ft_isdigit(int c)
 {
-	if ((c >= '0' && c <= '9'))
-		return (true);
-	else
-		return (false);
+	return (c >= '0' && c <= '9');
 }
