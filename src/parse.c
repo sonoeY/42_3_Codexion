@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/04 02:23:16 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/04 04:00:21 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 static int	check_convert_num(const char *str, bool *status);
 static bool	is_digit_only(const char *nptr);
+static bool	is_overflow(const char *nptr);
 static void	store_num_args(size_t i, int value, t_args_value *args);
-static void	store_str_args(size_t i, char *value, t_args_value *args);
+// static void	store_str_args(size_t i, char *value, t_args_value *args);
 
 bool	parse_store_args(int argc, char **argv, t_args_value *args)
 {
@@ -38,17 +39,17 @@ bool	parse_store_args(int argc, char **argv, t_args_value *args)
 	if (!(strcmp(argv[SCHEDULER], "fifo") == 0
 			|| strcmp(argv[SCHEDULER], "edf") == 0))
 		return (false);
-	store_str_args(i, argv[SCHEDULER], args);
+	args->scheduler = argv[SCHEDULER];
 	return (true);
 }
 
 //store argv 8
-static void	store_str_args(size_t i, char *value, t_args_value *args)
-{
-	if (i == SCHEDULER)
-		args->scheduler = value;
-	return ;
-}
+// static void	store_str_args(size_t i, char *value, t_args_value *args)
+// {
+// 	if (i == SCHEDULER)
+// 		args->scheduler = value;
+// 	return ;
+// }
 
 //store argv 1-7
 static void	store_num_args(size_t i, int value, t_args_value *args)
@@ -76,14 +77,32 @@ static int	check_convert_num(const char *str, bool *status)
 	int	num;
 
 	num = 0;
-	// INT_MAX　判断
-	if (!is_digit_only(str) || (overflow))
+	if (!is_digit_only(str) || is_overflow(str))
 	{
 		*status = false;
 		return (num);
 	}
 	num = atoi(str);
 	return (num);
+}
+
+static bool	is_overflow(const char *nptr)
+{
+	long long		num;
+	long long		d;
+	size_t			i;
+
+	num = 0;
+	i = 0;
+	while (nptr[i])
+	{
+		d = nptr[i] - '0';
+		if (num > (INT_MAX - d) / 10)
+			return (true);
+		num = (num * 10) + d;
+		i++;
+	}
+	return (false);
 }
 
 // check the str has digit only. (return) null only or other char -> false
