@@ -6,13 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/27 21:18:53 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/04 02:23:16 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static int	check_convert_num(char *str);
+static int	check_convert_num(const char *str, bool *status);
 static bool	is_digit_only(const char *nptr);
 static void	store_num_args(size_t i, int value, t_args_value *args);
 static void	store_str_args(size_t i, char *value, t_args_value *args);
@@ -21,14 +21,16 @@ bool	parse_store_args(int argc, char **argv, t_args_value *args)
 {
 	size_t	i;
 	int		num;
+	bool	status;
 
 	if (argc != 9)
 		return (false);
 	i = NUM_CODERS;
 	while (i <= DOGLE_COOLDOWN)
 	{
-		num = check_convert_num(argv[i]);
-		if (num <= 0)
+		status = true;
+		num = check_convert_num(argv[i], &status);
+		if (!status)
 			return (false);
 		store_num_args(i, num, args);
 		i++;
@@ -69,18 +71,19 @@ static void	store_num_args(size_t i, int value, t_args_value *args)
 }
 
 // (return) positive -> converted integer | 0 or negative -> 0
-static int	check_convert_num(char *str)
+static int	check_convert_num(const char *str, bool *status)
 {
-	unsigned int	num;
+	int	num;
 
 	num = 0;
-	if (!is_digit_only(str))
+	// INT_MAX　判断
+	if (!is_digit_only(str) || (overflow))
 	{
+		*status = false;
 		return (num);
 	}
 	num = atoi(str);
 	return (num);
-
 }
 
 // check the str has digit only. (return) null only or other char -> false
