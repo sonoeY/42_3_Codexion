@@ -4,17 +4,18 @@ SRCS = src/main.c \
 		src/parse.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
-FLAG = -Wall -Wextra -Werror -pthread
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -pthread
 
 .PHONY: all clean fclean
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	cc $(FLAG) $(OBJS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c
-	cc $(FLAG) $(INC) -c $< -o $@
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
 clean:
 	rm -rf $(OBJS)
