@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/09/29 04:05:47 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/06 22:45:40 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,14 +43,23 @@ static int	print_parse_error(int fd);
 // 	return ;
 // }
 
+void	*process_routine()
+
+
 int	main(int argc, char **argv)
 {
 	t_args_value	args;
+	pthread_t		thread;
+	void			*result;
 
 	if (!parse_store_args(argc, argv, &args))
 		return (print_parse_error(EXIT_FAILURE));
-	//algo-only one person
-	
+	// start_routine
+	if (pthread_create(&thread, NULL, process_routine, &args) != 0)
+		return (print_parse_error(EXIT_FAILURE));
+	// result == return value of pthread_create's third param
+	if (pthread_join(thread, &result) != 0)
+		return (print_parse_error(EXIT_FAILURE));
 	return (EXIT_SUCCESS);
 }
 
