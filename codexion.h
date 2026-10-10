@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/04 03:50:47 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/10 22:43:52 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,16 +51,17 @@ typedef struct s_args_value
 // 	pthread_mutex_t	mutex;
 // }	t_shared;
 
-// typedef struct s_coder
-// {
-// 	int			id;
-// 	t_shared	*shared;
-// }	t_coder;
+typedef struct s_coder
+{
+	int			id;
+	// t_shared	*shared;
+}	t_coder;
 
 //parse.c
-bool	parse_store_args(int argc, char **argv, t_args_value *args);
+bool		parse_store_args(int argc, char **argv, t_args_value *args);
 
 //utils.c
-bool	ft_isdigit(int c);
+bool		ft_isdigit(int c);
+pthread_t	*allcate_thd(t_args_value *args);
 
 #endif
