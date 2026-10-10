@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/04 04:00:21 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/10 21:20:58 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,6 @@ bool	parse_store_args(int argc, char **argv, t_args_value *args)
 	args->scheduler = argv[SCHEDULER];
 	return (true);
 }
-
-//store argv 8
-// static void	store_str_args(size_t i, char *value, t_args_value *args)
-// {
-// 	if (i == SCHEDULER)
-// 		args->scheduler = value;
-// 	return ;
-// }
 
 //store argv 1-7
 static void	store_num_args(size_t i, int value, t_args_value *args)
