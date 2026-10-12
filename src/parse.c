@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/10 21:20:58 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/12 17:24:30 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,9 @@
 static int	check_convert_num(const char *str, bool *status);
 static bool	is_digit_only(const char *nptr);
 static bool	is_overflow(const char *nptr);
-static void	store_num_args(size_t i, int value, t_args_value *args);
-// static void	store_str_args(size_t i, char *value, t_args_value *args);
+static void	store_num_args(size_t i, int value, t_args *args);
 
-bool	parse_store_args(int argc, char **argv, t_args_value *args)
+bool	parse_store_args(int argc, char **argv, t_args *args)
 {
 	size_t	i;
 	int		num;
@@ -44,7 +43,7 @@ bool	parse_store_args(int argc, char **argv, t_args_value *args)
 }
 
 //store argv 1-7
-static void	store_num_args(size_t i, int value, t_args_value *args)
+static void	store_num_args(size_t i, int value, t_args *args)
 {
 	if (i == NUM_CODERS)
 		args->number_of_coders = value;

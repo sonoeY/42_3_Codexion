@@ -6,13 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 22:04:52 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/12 11:17:07 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/12 11:52:19 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 // [main: print_datasets]
 
-// void	print_dataset(t_args_value *args)
+// void	print_dataset(t_args *args)
 // {
 // 	int 			i = NUM_CODERS;
 // 	int				n = 0;
