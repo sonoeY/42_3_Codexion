@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/12 11:19:51 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/12 17:23:56 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ typedef enum e_args_i
 	SCHEDULER
 }			t_args_i;
 
-typedef struct s_args_value
+typedef struct s_args
 {
 	int		number_of_coders;
 	int		time_to_burnout;
@@ -42,35 +42,46 @@ typedef struct s_args_value
 	int		number_of_compiles_required;
 	int		dongle_cooldown;
 	char	*scheduler;
-	//doungle info
-}			t_args_value;
+}			t_args;
 
-// typedef struct s_shared
+// typedef struct s_dongle
 // {
-// 	int				count;
-// 	int				finished;
+// 	int				id;
+// 	int				last_released;
+// 	// t_request		next_dongle;
 // 	pthread_mutex_t	mutex;
-// }	t_shared;
+// }			t_dongle;
 
 typedef struct s_coder
 {
-	int		id;
-	// t_shared	*shared;
+	int			id;
+	pthread_t	thread;
+	t_dongle	*dongle_left;
+	t_dongle	*dongle_right;
+	int			last_compile_start;
 }			t_coder;
 
-// typedef struct s_tables
+// typedef struct s_simulation
 // {
-// 	t_coder	*coders;
-// }			t_tables;
+// 	t_args		*args;
+// 	t_coder		*coders;
+// 	t_dongle	*dongles;
+// 	int			start_time;
+// 	bool		stop;
+// }			t_simulation;
 
 // parse.c
-bool		parse_store_args(int argc, char **argv, t_args_value *args);
+bool		parse_store_args(int argc, char **argv, t_args *args);
 
 // utils.c
 bool		ft_isdigit(int c);
 
-// pthread_t	*alloc_thd_ids(int coders);
+// init.c;
 bool		alloc_thd_ids(pthread_t **threads, int size);
-bool		init_coders(t_coder **coders, int size);
+bool		init_coders(t_coder **coders, int size, const pthread_t *threads);
+
+// pthread.c
+bool		thread_routine(pthread_t **thread, t_coder **coders, t_args *args);
+bool		thread_join(pthread_t **thread, t_args *args);
 
 #endif
