@@ -6,11 +6,11 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 22:04:52 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/10 22:05:22 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/12 11:17:07 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//main: print_datasets
+// [main: print_datasets]
 
 // void	print_dataset(t_args_value *args)
 // {
@@ -39,4 +39,16 @@
 // 	if (i == SCHEDULER)
 // 		printf ("[%d]: %s\n", i, args->scheduler);
 // 	return ;
+// }
+
+
+// [main: func for checking whether coder inputs have done in safe]
+
+// int				i = 0;
+
+// while (i < args.number_of_coders)
+// {
+// 	printf("[%d] %d\n", i, coders[i].id);
+// 	printf("ok\n");
+// 	i++;
 // }
