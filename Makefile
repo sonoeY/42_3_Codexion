@@ -2,10 +2,13 @@ NAME = codexion
 INC	= -I.
 SRCS = src/main.c \
 		src/parse.c \
+		src/inits.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread
+# CC = gcc
+# CFLAGS = -g -O0 -pthread
 
 .PHONY: all clean fclean
 

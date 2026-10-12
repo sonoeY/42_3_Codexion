@@ -6,19 +6,19 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/10 22:43:52 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/12 11:19:51 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CODEXION_H
 # define CODEXION_H
 
-# include <pthread.h>
-# include <stdlib.h>
-# include <stdbool.h>
 # include <limits.h>
-# include <string.h>
+# include <pthread.h>
+# include <stdbool.h>
 # include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
 
 typedef enum e_args_i
 {
@@ -30,7 +30,7 @@ typedef enum e_args_i
 	REQUIRED_COMPILES,
 	DOGLE_COOLDOWN,
 	SCHEDULER
-}	t_args_i;
+}			t_args_i;
 
 typedef struct s_args_value
 {
@@ -42,7 +42,8 @@ typedef struct s_args_value
 	int		number_of_compiles_required;
 	int		dongle_cooldown;
 	char	*scheduler;
-}	t_args_value;
+	//doungle info
+}			t_args_value;
 
 // typedef struct s_shared
 // {
@@ -53,15 +54,23 @@ typedef struct s_args_value
 
 typedef struct s_coder
 {
-	int			id;
+	int		id;
 	// t_shared	*shared;
-}	t_coder;
+}			t_coder;
 
-//parse.c
+// typedef struct s_tables
+// {
+// 	t_coder	*coders;
+// }			t_tables;
+
+// parse.c
 bool		parse_store_args(int argc, char **argv, t_args_value *args);
 
-//utils.c
+// utils.c
 bool		ft_isdigit(int c);
-pthread_t	*allcate_thd(t_args_value *args);
+
+// pthread_t	*alloc_thd_ids(int coders);
+bool		alloc_thd_ids(pthread_t **threads, int size);
+bool		init_coders(t_coder **coders, int size);
 
 #endif
