@@ -6,22 +6,15 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/12 17:13:46 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/13 04:10:48 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-//memory allocate for the number of threads
-bool	alloc_thd_ids(pthread_t **threads, int size)
-{
-	*threads = malloc(sizeof(pthread_t) * size);
-	if (!*threads)
-		return (false);
-	return (true);
-}
 
-bool	init_coders(t_coder **coders, int size, const pthread_t *threads)
+
+bool	init_coders(t_coder **coders, int size)
 {
 	int			i;
 
@@ -32,7 +25,6 @@ bool	init_coders(t_coder **coders, int size, const pthread_t *threads)
 	while (i < size)
 	{
 		(*coders)[i].id = i + 1;
-		(*coders)[i].thread = threads[i];
 		// (*coders)[i].dongle_left =
 		// (*coders)[i].dongle_right
 		(*coders)[i].last_compile_start = 0;

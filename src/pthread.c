@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/12 17:22:30 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/13 02:13:51 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,15 @@
 static void	*routine(void *arg);
 
 //whether success or failed, free will always occur in main function
-bool	thread_routine(pthread_t **thread, t_coder **coders, t_args *args)
+bool	thread_routine(t_coder **coders, t_args *args)
 {
 	int		i;
 
 	i = 0;
 	while (i < args->number_of_coders)
 	{
-		if (pthread_create(&(*thread)[i], NULL, routine, &(*coders)[i]) != 0)
+		// if (pthread_create(&(*thread)[i], NULL, routine, &(*coders)[i]) != 0)
+		if (pthread_create(&(*coders)[i].thread, NULL, routine, &(*coders)[i]) != 0)
 			return (false);
 		i++;
 	}
@@ -38,14 +39,16 @@ static void	*routine(void *arg)
 	return (NULL);
 }
 
-bool	thread_join(pthread_t **thread, t_args *args)
+bool	thread_join(t_coder *coders, t_args *args)
 {
 	int	i;
 
 	i = 0;
 	while (i < args->number_of_coders)
 	{
-		if (pthread_join((*thread)[i], NULL) != 0)
+		// coders[i]
+		// *(coders + i)
+		if (pthread_join(coders[i].thread, NULL) != 0)
 			return (false);
 		i++;
 	}
