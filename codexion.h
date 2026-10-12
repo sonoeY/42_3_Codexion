@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/12 17:23:56 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/13 04:11:42 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
+
+#define PARSE_ERROR "Error: Invalid parameter\n"
 
 typedef enum e_args_i
 {
@@ -56,8 +58,8 @@ typedef struct s_coder
 {
 	int			id;
 	pthread_t	thread;
-	t_dongle	*dongle_left;
-	t_dongle	*dongle_right;
+	// t_dongle	*dongle_left;
+	// t_dongle	*dongle_right;
 	int			last_compile_start;
 }			t_coder;
 
@@ -77,11 +79,10 @@ bool		parse_store_args(int argc, char **argv, t_args *args);
 bool		ft_isdigit(int c);
 
 // init.c;
-bool		alloc_thd_ids(pthread_t **threads, int size);
-bool		init_coders(t_coder **coders, int size, const pthread_t *threads);
+bool		init_coders(t_coder **coders, int size);
 
 // pthread.c
-bool		thread_routine(pthread_t **thread, t_coder **coders, t_args *args);
-bool		thread_join(pthread_t **thread, t_args *args);
+bool		thread_routine(t_coder **coders, t_args *args);
+bool		thread_join(t_coder *coders, t_args *args);
 
 #endif
