@@ -2,7 +2,7 @@ NAME = codexion
 INC	= -I.
 SRCS = src/main.c \
 		src/parse.c \
-		src/inits_coders.c \
+		src/init.c \
 		src/pthread.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
