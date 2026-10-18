@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/13 02:13:51 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/18 19:03:31 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,9 @@ static void	*routine(void *arg)
 	t_coder	*coder;
 
 	coder = arg;
-	printf("coder[%d] said \"I love chicken\"\n", coder->id);
+	printf("%d is compiling\n", coder->id);
+	printf("%d is debugging\n", coder->id);
+	printf("%d is refactoring\n", coder->id);
 	return (NULL);
 }
 
