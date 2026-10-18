@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/13 04:11:42 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/13 04:19:13 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ bool		parse_store_args(int argc, char **argv, t_args *args);
 
 // utils.c
 bool		ft_isdigit(int c);
+bool		is_digit_only(const char *nptr);
 
 // init.c;
 bool		init_coders(t_coder **coders, int size);

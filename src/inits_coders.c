@@ -6,13 +6,11 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/13 04:10:48 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/13 04:16:20 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-
-
 
 bool	init_coders(t_coder **coders, int size)
 {
