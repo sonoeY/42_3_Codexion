@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 20:53:12 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 00:02:14 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ int	main(int argc, char **argv)
 		return (free_all_exit(coders, EXIT_FAILURE));
 	//init_simulation
 	init_system(&system, &args, &coders);
-	printf("init time: %d\n", system.start_time);
 	if (!thread_routine(&coders, &args))
 		return (free_all_exit(coders, EXIT_FAILURE));
 	if (!thread_join(coders, &args))

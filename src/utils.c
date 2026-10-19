@@ -6,33 +6,43 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 20:34:17 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 00:15:18 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-//check whether the charactor is digit
+// check whether the charactor is digit
 bool	ft_isdigit(const int c)
 {
 	return (c >= '0' && c <= '9');
 }
 
-int	get_time_ms(void)
+long long	get_time_ms(void)
 {
-	//t_ooo のように型名として定義されていない場合、変数宣言時の方はどう記述するべきなのか
 	struct timeval	time;
-	long			currtime;
+	long long		curr;
+	int				ret;
 
-	//add if condition / gettimeofday() failed
-	gettimeofday(&time, NULL);
-	currtime = (int)((time.tv_sec * (long)1000) + (time.tv_usec / (long)1000));
-	return (currtime);
+	ret = gettimeofday(&time, NULL);
+	if (ret < 0)
+	{
+		//status = false;
+		return (ERROR);
+	}
+	curr = (time.tv_sec * (long long)1000) + (time.tv_usec / (long long)1000);
+	return (curr);
 }
 
-int	get_tgap_ms(int init_time)
+long long	get_tgap_ms(long long init_time)
 {
-	return (get_time_ms() - init_time);
+	long long		curr;
+	int				ret;
+
+	curr = get_time_ms();
+	if (curr < 0)
+		return (ERROR);
+	return (curr - init_time);
 }
 
 // int main(void)

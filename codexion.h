@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 20:50:35 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 00:11:39 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,15 @@
 
 # include <limits.h>
 # include <pthread.h>
+# include <unistd.h>
 # include <stdbool.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/time.h>
 
-#define PARSE_ERROR "Error: Invalid parameter\n"
+# define PARSE_ERROR "Error: Invalid parameter\n"
+# define ERROR	-1
 
 typedef enum e_args_i
 {
@@ -33,19 +35,19 @@ typedef enum e_args_i
 	REQUIRED_COMPILES,
 	DOGLE_COOLDOWN,
 	SCHEDULER
-}			t_args_i;
+}				t_args_i;
 
 typedef struct s_args
 {
-	int		number_of_coders;
-	int		time_to_burnout;
-	int		time_to_compile;
-	int		time_to_debug;
-	int		time_to_refactor;
-	int		number_of_compiles_required;
-	int		dongle_cooldown;
-	char	*scheduler;
-}			t_args;
+	int			number_of_coders;
+	int			time_to_burnout;
+	int			time_to_compile;
+	int			time_to_debug;
+	int			time_to_refactor;
+	int			number_of_compiles_required;
+	int			dongle_cooldown;
+	char		*scheduler;
+}				t_args;
 
 // typedef struct s_dongle
 // {
@@ -62,7 +64,7 @@ typedef struct s_coder
 	// t_dongle	*dongle_left;
 	// t_dongle	*dongle_right;
 	int			last_compile_start;
-}			t_coder;
+}				t_coder;
 
 typedef struct s_system
 {
@@ -71,21 +73,22 @@ typedef struct s_system
 	// t_dongle	*dongles;
 	int			start_time;
 	bool		stop;
-}			t_system;
+}				t_system;
 
 // parse.c
-bool		parse_store_args(int argc, char **argv, t_args *args);
+bool			parse_store_args(int argc, char **argv, t_args *args);
 
 // utils.c
-bool		ft_isdigit(int c);
-int			get_time_ms(void);
+bool			ft_isdigit(int c);
+long long		get_time_ms(void);
+long long		get_tgap_ms(long long init_time);
 
 // init.c;
-bool		init_coders(t_coder **coders, int size);
-void		init_system(t_system *system, t_args *args, t_coder **coders);
+bool			init_coders(t_coder **coders, int size);
+void			init_system(t_system *system, t_args *args, t_coder **coders);
 
 // pthread.c
-bool		thread_routine(t_coder **coders, t_args *args);
-bool		thread_join(t_coder *coders, t_args *args);
+bool			thread_routine(t_coder **coders, t_args *args);
+bool			thread_join(t_coder *coders, t_args *args);
 
 #endif
