@@ -6,13 +6,14 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/13 04:17:45 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/19 01:57:35 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
 static int	check_convert_num(const char *str, bool *status);
+static bool	is_digit_only(const char *nptr);
 static bool	is_overflow(const char *nptr);
 static void	store_num_args(size_t i, int value, t_args *args);
 
@@ -74,6 +75,22 @@ static int	check_convert_num(const char *str, bool *status)
 	}
 	num = atoi(str);
 	return (num);
+}
+
+static bool	is_digit_only(const char *nptr)
+{
+	int	i;
+
+	i = 0;
+	if (!nptr || !nptr[i])
+		return (false);
+	while (nptr[i])
+	{
+		if (!ft_isdigit(nptr[i]))
+			return (false);
+		i++;
+	}
+	return (true);
 }
 
 static bool	is_overflow(const char *nptr)
