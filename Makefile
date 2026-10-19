@@ -1,5 +1,5 @@
 NAME = codexion
-INC	= -I.
+INC	= -I inc
 SRCS = src/main.c \
 		src/parse.c \
 		src/init.c \
