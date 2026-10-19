@@ -104,7 +104,7 @@ int	main(int argc, char **argv)
 }
 
 // 基本的な組み合わせ：
-// pthread_mutex_init -> pthread_mutex_destroy
+// pthread_mutex_init -> (pthread_create -> pthread_join) -> pthread_mutex_destroy
 // pthread_create -> pthread_join
 // pthread_mutex_lock -> sharedの中身を参照する -> pthread_mutex_unlock
 
