@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 02:09:01 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/19 20:53:12 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,10 @@ static int	free_all_exit(t_coder *coders, int status);
 
 int	main(int argc, char **argv)
 {
-	t_args			args;
-	pthread_t		*threads;
-	t_coder			*coders;
-	t_simulation	simulation;
+	t_args		args;
+	t_coder		*coders;
+	t_system	system;
 
-	threads = NULL;
 	coders = NULL;
 	if (!parse_store_args(argc, argv, &args))
 		return (error_exit(PARSE_ERROR, EXIT_FAILURE));
@@ -30,6 +28,8 @@ int	main(int argc, char **argv)
 	if (!init_coders(&coders, args.number_of_coders))
 		return (free_all_exit(coders, EXIT_FAILURE));
 	//init_simulation
+	init_system(&system, &args, &coders);
+	printf("init time: %d\n", system.start_time);
 	if (!thread_routine(&coders, &args))
 		return (free_all_exit(coders, EXIT_FAILURE));
 	if (!thread_join(coders, &args))

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 01:59:33 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/19 20:50:35 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,24 +64,25 @@ typedef struct s_coder
 	int			last_compile_start;
 }			t_coder;
 
-typedef struct s_simulation
+typedef struct s_system
 {
 	t_args		*args;
 	t_coder		*coders;
 	// t_dongle	*dongles;
 	int			start_time;
 	bool		stop;
-}			t_simulation;
+}			t_system;
 
 // parse.c
 bool		parse_store_args(int argc, char **argv, t_args *args);
 
 // utils.c
 bool		ft_isdigit(int c);
-// bool		is_digit_only(const char *nptr);
+int			get_time_ms(void);
 
 // init.c;
 bool		init_coders(t_coder **coders, int size);
+void		init_system(t_system *system, t_args *args, t_coder **coders);
 
 // pthread.c
 bool		thread_routine(t_coder **coders, t_args *args);

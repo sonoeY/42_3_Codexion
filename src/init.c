@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 01:56:02 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/19 20:53:30 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,13 @@ bool	init_coders(t_coder **coders, int size)
 		i++;
 	}
 	return (true);
+}
+
+void	init_system(t_system *system, t_args *args, t_coder **coders)
+{
+	system->args = args;
+	system->coders = *coders;
+	// system->dongles = NULL;
+	system->start_time = get_time_ms();
+	system->stop = false;
 }

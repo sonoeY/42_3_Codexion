@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 01:56:34 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/19 20:34:17 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ bool	ft_isdigit(const int c)
 	return (c >= '0' && c <= '9');
 }
 
-int	get_times_ms(void)
+int	get_time_ms(void)
 {
 	//t_ooo のように型名として定義されていない場合、変数宣言時の方はどう記述するべきなのか
 	struct timeval	time;
@@ -30,11 +30,17 @@ int	get_times_ms(void)
 	return (currtime);
 }
 
-// int	main(void)
-// {
-// 	int	currtime;
+int	get_tgap_ms(int init_time)
+{
+	return (get_time_ms() - init_time);
+}
 
-// 	currtime = get_times_ms();
-// 	printf("%d\n", currtime);
+// int main(void)
+// {
+// 	int	init_time;
+
+// 	init_time = get_time_ms();
+// 	printf("%d\n", init_time);
+// 	printf("%d\n", get_tgap_ms(init_time));
 // 	return (0);
 // }
