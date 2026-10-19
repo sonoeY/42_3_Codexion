@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 00:11:39 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 04:41:38 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,21 @@
 
 # include <limits.h>
 # include <pthread.h>
-# include <unistd.h>
 # include <stdbool.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/time.h>
+# include <unistd.h>
 
 # define PARSE_ERROR "Error: Invalid parameter\n"
-# define ERROR	-1
+# define ERROR -1
+
+typedef enum e_args_i	t_args_i;
+typedef struct s_args	t_args;
+// typedef struct s_dongle;
+typedef struct s_coder	t_coder;
+typedef struct s_system	t_system;
 
 typedef enum e_args_i
 {
@@ -64,6 +70,7 @@ typedef struct s_coder
 	// t_dongle	*dongle_left;
 	// t_dongle	*dongle_right;
 	int			last_compile_start;
+	t_system	*system;
 }				t_coder;
 
 typedef struct s_system
@@ -71,7 +78,7 @@ typedef struct s_system
 	t_args		*args;
 	t_coder		*coders;
 	// t_dongle	*dongles;
-	int			start_time;
+	long long	start_time;
 	bool		stop;
 }				t_system;
 
@@ -84,8 +91,8 @@ long long		get_time_ms(void);
 long long		get_tgap_ms(long long init_time);
 
 // init.c;
-bool			init_coders(t_coder **coders, int size);
-void			init_system(t_system *system, t_args *args, t_coder **coders);
+bool			init_coders(t_coder **coders, t_system *system, int size);
+void			init_system(t_system *system, t_args *args);
 
 // pthread.c
 bool			thread_routine(t_coder **coders, t_args *args);

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 00:15:18 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 04:37:25 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ long long	get_time_ms(void)
 long long	get_tgap_ms(long long init_time)
 {
 	long long		curr;
-	int				ret;
 
 	curr = get_time_ms();
 	if (curr < 0)

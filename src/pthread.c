@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/18 19:03:31 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 04:48:10 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ bool	thread_routine(t_coder **coders, t_args *args)
 	i = 0;
 	while (i < args->number_of_coders)
 	{
-		// if (pthread_create(&(*thread)[i], NULL, routine, &(*coders)[i]) != 0)
 		if (pthread_create(&(*coders)[i].thread, NULL, routine, &(*coders)[i]) != 0)
 			return (false);
 		i++;
@@ -32,12 +31,17 @@ bool	thread_routine(t_coder **coders, t_args *args)
 
 static void	*routine(void *arg)
 {
-	t_coder	*coder;
+	t_coder		*coder;
+	long long	init_time;
 
 	coder = arg;
-	printf("%d is compiling\n", coder->id);
-	printf("%d is debugging\n", coder->id);
-	printf("%d is refactoring\n", coder->id);
+	init_time = coder->system->start_time;
+	printf("%lld %d is compiling\n", get_tgap_ms(init_time), coder->id);
+	usleep((coder->system->args->time_to_compile) * 1000);
+	printf("%lld %d is debugging\n", get_tgap_ms(init_time), coder->id);
+	usleep((coder->system->args->time_to_debug) * 1000);
+	printf("%lld %d is refactoring\n", get_tgap_ms(init_time), coder->id);
+	usleep((coder->system->args->time_to_refactor) * 1000);
 	return (NULL);
 }
 

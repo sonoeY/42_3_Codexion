@@ -6,13 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/19 20:53:30 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/20 04:31:49 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-bool	init_coders(t_coder **coders, int size)
+bool	init_coders(t_coder **coders, t_system *system, int size)
 {
 	int			i;
 
@@ -26,15 +26,16 @@ bool	init_coders(t_coder **coders, int size)
 		// (*coders)[i].dongle_left =
 		// (*coders)[i].dongle_right
 		(*coders)[i].last_compile_start = 0;
+		(*coders)[i].system = system;
 		i++;
 	}
 	return (true);
 }
 
-void	init_system(t_system *system, t_args *args, t_coder **coders)
+void	init_system(t_system *system, t_args *args)
 {
 	system->args = args;
-	system->coders = *coders;
+	system->coders = NULL;
 	// system->dongles = NULL;
 	system->start_time = get_time_ms();
 	system->stop = false;
