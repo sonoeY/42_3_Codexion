@@ -6,13 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 12:22:17 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 18:07:31 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-bool	init_coders(t_coder **coders, t_dongle **dongles, t_simulator *simulator, int size)
+bool	init_coders(t_coder **coders, t_dongle *dongles, t_simulator *simulator, int size)
 {
 	int			i;
 	int			tmp;
@@ -24,11 +24,11 @@ bool	init_coders(t_coder **coders, t_dongle **dongles, t_simulator *simulator, i
 	while (i < size)
 	{
 		(*coders)[i].id = i + 1;
-		(*coders)[i].dongle_left = &(*dongles)[i];
+		(*coders)[i].dongle_left = &dongles[i];
 		tmp = i + 1;
 		if (tmp >= size)
 			tmp = tmp - size;
-		(*coders)[i].dongle_right = &(*dongles)[tmp];
+		(*coders)[i].dongle_right = &dongles[tmp];
 		(*coders)[i].last_compile_start = 0;
 		(*coders)[i].simulator = simulator;
 		i++;
