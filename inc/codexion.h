@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 05:23:14 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 12:23:03 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 # include "codexion_struct.h"
 
 # define PARSE_ERROR "Error: Invalid parameter\n"
+# define INIT_ERROR "Error: Initialization for dongle failed\n"
 # define ERROR -1
 
 // parse.c
@@ -35,8 +36,9 @@ long long		get_time_ms(void);
 long long		get_tgap_ms(long long init_time);
 
 // init.c;
-bool			init_coders(t_coder **coders, t_system *system, int size);
-void			init_system(t_system *system, t_args *args);
+bool			init_coders(t_coder **coders, t_dongle **dongles, t_simulator *simulator, int size);
+void			init_simulator(t_simulator *simulator, t_args *args);
+bool			init_dongles(t_dongle **dongles, int size);
 
 // pthread.c
 bool			thread_routine(t_coder **coders, t_args *args);

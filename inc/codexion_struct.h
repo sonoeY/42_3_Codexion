@@ -6,18 +6,19 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 05:23:27 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 11:24:27 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CODEXION_STRUCT_H
 # define CODEXION_STRUCT_H
 
-typedef enum e_args_i	t_args_i;
-typedef struct s_args	t_args;
-// typedef struct s_dongle;
-typedef struct s_coder	t_coder;
-typedef struct s_system	t_system;
+typedef enum e_args_i		t_args_i;
+typedef struct s_args		t_args;
+typedef struct s_heap		t_heap;
+typedef struct s_dongle		t_dongle;;
+typedef struct s_coder		t_coder;
+typedef struct s_simulator	t_simulator;
 
 typedef enum e_args_i
 {
@@ -43,31 +44,39 @@ typedef struct s_args
 	char		*scheduler;
 }				t_args;
 
-// typedef struct s_dongle
-// {
-// 	int				id;
-// 	int				last_released;
-// 	// t_request		next_dongle;
-// 	pthread_mutex_t	mutex;
-// }			t_dongle;
+typedef struct s_heap
+{
+	int		top;
+}			t_heap;
+
+typedef struct s_dongle
+{
+	int				id;
+	bool			is_used;
+	// long long		available_at;
+	// t_heap			heap;
+	// pthread_mutex_t	mutex;
+}			t_dongle;
 
 typedef struct s_coder
 {
 	int			id;
 	pthread_t	thread;
-	// t_dongle	*dongle_left;
-	// t_dongle	*dongle_right;
-	int			last_compile_start;
-	t_system	*system;
+	t_dongle	*dongle_left;
+	t_dongle	*dongle_right;
+	long long	last_compile_start;
+	int			compile_count;
+	t_simulator	*simulator;
 }				t_coder;
 
-typedef struct s_system
+typedef struct s_simulator
 {
 	t_args		*args;
 	t_coder		*coders;
-	// t_dongle	*dongles;
+	t_dongle	*dongles;
 	long long	start_time;
 	bool		stop;
-}				t_system;
+	// bool		is_finish;
+}				t_simulator;
 
 #endif

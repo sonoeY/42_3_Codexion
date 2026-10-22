@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 04:32:12 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 11:46:24 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,21 @@ int	main(int argc, char **argv)
 {
 	t_args		args;
 	t_coder		*coders;
-	t_system	system;
+	t_dongle	*dongles;
+	t_simulator	simulator;
 
 	coders = NULL;
+	dongles = NULL;
 	if (!parse_store_args(argc, argv, &args))
 		return (error_exit(PARSE_ERROR, EXIT_FAILURE));
-	init_system(&system, &args);
-	//init_dongle
-	if (!init_coders(&coders, &system, args.number_of_coders))
+
+	init_simulator(&simulator, &args);
+	if (!init_dongles(&dongles, args.number_of_coders))
+		return (error_exit(INIT_ERROR, EXIT_FAILURE));
+	if (!init_coders(&coders, &dongles, &simulator, args.number_of_coders))
 		return (free_all_exit(coders, EXIT_FAILURE));
-	system.coders = coders;
+	simulator.coders = coders;
+
 	if (!thread_routine(&coders, &args))
 		return (free_all_exit(coders, EXIT_FAILURE));
 	if (!thread_join(coders, &args))

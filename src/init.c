@@ -6,15 +6,16 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 04:31:49 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 12:22:17 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-bool	init_coders(t_coder **coders, t_system *system, int size)
+bool	init_coders(t_coder **coders, t_dongle **dongles, t_simulator *simulator, int size)
 {
 	int			i;
+	int			tmp;
 
 	*coders = malloc(sizeof(t_coder) * size);
 	if (!*coders)
@@ -23,20 +24,43 @@ bool	init_coders(t_coder **coders, t_system *system, int size)
 	while (i < size)
 	{
 		(*coders)[i].id = i + 1;
-		// (*coders)[i].dongle_left =
-		// (*coders)[i].dongle_right
+		(*coders)[i].dongle_left = &(*dongles)[i];
+		tmp = i + 1;
+		if (tmp >= size)
+			tmp = tmp - size;
+		(*coders)[i].dongle_right = &(*dongles)[tmp];
 		(*coders)[i].last_compile_start = 0;
-		(*coders)[i].system = system;
+		(*coders)[i].simulator = simulator;
 		i++;
 	}
 	return (true);
 }
 
-void	init_system(t_system *system, t_args *args)
+bool	init_dongles(t_dongle **dongles, int size)
 {
-	system->args = args;
-	system->coders = NULL;
-	// system->dongles = NULL;
-	system->start_time = get_time_ms();
-	system->stop = false;
+	int	i;
+
+	*dongles = malloc(sizeof(t_dongle) * size);
+	if (!*dongles)
+		return (false);
+	i = 0;
+	while (i < size)
+	{
+		(*dongles)[i].id = i + 1;
+		(*dongles)[i].is_used = false;
+		// (*dongles)[i].available_at = ;
+		// (*dongles)[i].heap = ;
+		// (*dongles)[i].mutex = ;
+		i++;
+	}
+	return (true);
+}
+
+void	init_simulator(t_simulator *simulator, t_args *args)
+{
+	simulator->args = args;
+	simulator->coders = NULL;
+	// simulator->dongles = NULL;
+	simulator->start_time = get_time_ms();
+	simulator->stop = false;
 }
