@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 11:24:27 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 13:09:42 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,11 +71,12 @@ typedef struct s_coder
 
 typedef struct s_simulator
 {
-	t_args		*args;
-	t_coder		*coders;
-	t_dongle	*dongles;
-	long long	start_time;
-	bool		stop;
+	t_args			*args;
+	t_coder			*coders;
+	t_dongle		*dongles;
+	long long		start_time;
+	bool			stop;
+	pthread_mutex_t	print_mutex;
 	// bool		is_finish;
 }				t_simulator;
 

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 12:27:51 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/22 13:58:41 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ int	main(int argc, char **argv)
 	t_coder		*coders;
 	t_dongle	*dongles;
 	t_simulator	simulator;
+	// int			res;
 
 	coders = NULL;
 	dongles = NULL;
@@ -32,10 +33,14 @@ int	main(int argc, char **argv)
 	if (!init_coders(&coders, &dongles, &simulator, args.number_of_coders))
 		return (free_all_exit(coders, EXIT_FAILURE));
 	simulator.coders = coders;
+	if(pthread_mutex_init(&simulator.print_mutex, NULL) != 0)
+		return (free_all_exit(coders, EXIT_FAILURE)); // destroy
 	if (!thread_routine(&coders, &args))
-		return (free_all_exit(coders, EXIT_FAILURE));
+		return (free_all_exit(coders, EXIT_FAILURE)); // destroy
 	if (!thread_join(coders, &args))
-		return (free_all_exit(coders, EXIT_FAILURE));
+		return (free_all_exit(coders, EXIT_FAILURE)); // destroy
+	if(pthread_mutex_destroy(&simulator.print_mutex) != 0)
+		return (free_all_exit(coders, EXIT_FAILURE)); // destroy
 	return (free_all_exit(coders, EXIT_SUCCESS));
 }
 
