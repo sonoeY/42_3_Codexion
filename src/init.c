@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 18:07:31 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/24 22:03:16 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,11 @@ bool	init_dongles(t_dongle **dongles, int size)
 	return (true);
 }
 
-void	init_simulator(t_simulator *simulator, t_args *args)
+void	init_simulator(t_simulator *simulator, t_args *args, t_coder *coders, t_dongle *dongles)
 {
 	simulator->args = args;
-	simulator->coders = NULL;
-	// simulator->dongles = NULL;
+	simulator->coders = coders;
+	simulator->dongles = dongles;
 	simulator->start_time = get_time_ms();
 	simulator->stop = false;
 }

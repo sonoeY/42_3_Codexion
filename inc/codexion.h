@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 18:07:40 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/24 22:02:22 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ long long		get_tgap_ms(long long init_time);
 
 // init.c;
 bool			init_coders(t_coder **coders, t_dongle *dongles, t_simulator *simulator, int size);
-void			init_simulator(t_simulator *simulator, t_args *args);
+void			init_simulator(t_simulator *simulator, t_args *args, t_coder *coders, t_dongle *dongles);
 bool			init_dongles(t_dongle **dongles, int size);
 
 // pthread.c
