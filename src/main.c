@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/24 22:04:16 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/25 01:23:04 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,16 @@ int	main(int argc, char **argv)
 		return (free_all_exit(coders, dongles, EXIT_FAILURE));
 	if (!thread_routine(&coders, &args))
 	{
+		//　thread 生成・処理停止
+		// threadがどこまで生成されたか　を知る必要がある。
 		thread_join(coders, &args);
 		return (destroy_all_exit(&simulator.print_mutex, coders, dongles, EXIT_FAILURE));
 	}
 	if (!thread_join(coders, &args))
+	{
+		//　thread 処理停止
 		return (destroy_all_exit(&simulator.print_mutex, coders, dongles, EXIT_FAILURE));
+	}
 	//It shall be safe to destroy an initialized mutex that is unlocked.
 	pthread_mutex_destroy(&simulator.print_mutex);
 	return (free_all_exit(coders, dongles, EXIT_SUCCESS));
