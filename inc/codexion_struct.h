@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 13:09:42 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/25 23:24:51 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,20 +53,20 @@ typedef struct s_dongle
 {
 	int				id;
 	bool			is_used;
-	// long long		available_at;
+	long long		ready_at;
 	// t_heap			heap;
-	// pthread_mutex_t	mutex;
+	pthread_mutex_t	mtx_dgl;
 }			t_dongle;
 
 typedef struct s_coder
 {
 	int			id;
 	pthread_t	thread;
-	t_dongle	*dongle_left;
-	t_dongle	*dongle_right;
+	t_dongle	*dgl_left;
+	t_dongle	*dgl_right;
 	long long	last_compile_start;
 	int			compile_count;
-	t_simulator	*simulator;
+	t_simulator	*sim;
 }				t_coder;
 
 typedef struct s_simulator
@@ -76,7 +76,7 @@ typedef struct s_simulator
 	t_dongle		*dongles;
 	long long		start_time;
 	bool			stop;
-	pthread_mutex_t	print_mutex;
+	pthread_mutex_t	mtx_print;
 	// bool		is_finish;
 }				t_simulator;
 

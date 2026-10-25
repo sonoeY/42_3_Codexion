@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/25 01:23:04 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/25 23:23:30 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	main(int argc, char **argv)
 	t_args		args;
 	t_coder		*coders;
 	t_dongle	*dongles;
-	t_simulator	simulator;
+	t_simulator	sim;
 
 	coders = NULL;
 	dongles = NULL;
@@ -29,25 +29,29 @@ int	main(int argc, char **argv)
 		return (error_exit(PARSE_ERROR, EXIT_FAILURE));
 	if (!init_dongles(&dongles, args.number_of_coders))
 		return (error_exit(INIT_ERROR, EXIT_FAILURE));
-	if (!init_coders(&coders, dongles, &simulator, args.number_of_coders))
+	if (!init_coders(&coders, dongles, &sim, args.number_of_coders))
 		return (free_all_exit(coders, dongles, EXIT_FAILURE));
-	init_simulator(&simulator, &args, coders, dongles);
-	if (pthread_mutex_init(&simulator.print_mutex, NULL) != 0)
+	init_simulator(&sim, &args, coders, dongles);
+
+	if (pthread_mutex_init(&sim.mtx_print, NULL) != 0)
+		return (free_all_exit(coders, dongles, EXIT_FAILURE));
+	if (pthread_mutex_init(&dongles->mtx_dgl, NULL) != 0)
 		return (free_all_exit(coders, dongles, EXIT_FAILURE));
 	if (!thread_routine(&coders, &args))
 	{
 		//　thread 生成・処理停止
 		// threadがどこまで生成されたか　を知る必要がある。
 		thread_join(coders, &args);
-		return (destroy_all_exit(&simulator.print_mutex, coders, dongles, EXIT_FAILURE));
+		return (destroy_all_exit(&sim.mtx_print, coders, dongles, EXIT_FAILURE));
 	}
 	if (!thread_join(coders, &args))
 	{
 		//　thread 処理停止
-		return (destroy_all_exit(&simulator.print_mutex, coders, dongles, EXIT_FAILURE));
+		return (destroy_all_exit(&sim.mtx_print, coders, dongles, EXIT_FAILURE));
 	}
 	//It shall be safe to destroy an initialized mutex that is unlocked.
-	pthread_mutex_destroy(&simulator.print_mutex);
+	pthread_mutex_destroy(&sim.mtx_print);
+	pthread_mutex_destroy(&dongles->mtx_dgl);
 	return (free_all_exit(coders, dongles, EXIT_SUCCESS));
 }
 
