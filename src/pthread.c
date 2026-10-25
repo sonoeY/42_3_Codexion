@@ -6,13 +6,14 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/22 13:33:28 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/25 18:17:56 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
 static void	*routine(void *arg);
+static bool	routine_safe(pthread_mutex_t *mtx, bool (*f)(long long, int), long long time_diff, int id, int duration);
 
 //whether success or failed, free will always occur in main function
 bool	thread_routine(t_coder **coders, t_args *args)
@@ -39,10 +40,12 @@ static void	*routine(void *arg)
 	pthread_mutex_lock(&coder->simulator->print_mutex);
 	printf("%lld %d attempt to access dongle %d & %d\n", get_tgap_ms(init_time), coder->id, coder->dongle_left->id, coder->dongle_right->id);
 	pthread_mutex_unlock(&coder->simulator->print_mutex);
-	pthread_mutex_lock(&coder->simulator->print_mutex);
-	printf("%lld %d is compiling\n", get_tgap_ms(init_time), coder->id);
-	pthread_mutex_unlock(&coder->simulator->print_mutex);
-	usleep((coder->simulator->args->time_to_compile) * 1000);
+	if (!routine_safe(&coder->simulator->print_mutex, *run_compile, get_tgap_ms(init_time), coder->id, coder->simulator->args->time_to_compile))
+		return (NULL);
+	// pthread_mutex_lock(&coder->simulator->print_mutex);
+	// printf("%lld %d is compiling\n", get_tgap_ms(init_time), coder->id);
+	// pthread_mutex_unlock(&coder->simulator->print_mutex);
+	// usleep((coder->simulator->args->time_to_compile) * 1000);
 	pthread_mutex_lock(&coder->simulator->print_mutex);
 	printf("%lld %d is debugging\n", get_tgap_ms(init_time), coder->id);
 	pthread_mutex_unlock(&coder->simulator->print_mutex);
@@ -67,5 +70,18 @@ bool	thread_join(t_coder *coders, t_args *args)
 			return (false);
 		i++;
 	}
+	return (true);
+}
+
+static bool	routine_safe(pthread_mutex_t *mtx, bool (*f)(long long, int), long long time_diff, int id, int duration)
+{
+	bool	res;
+
+	pthread_mutex_lock(mtx);
+	res = (*f)(time_diff, id);
+	pthread_mutex_unlock(mtx);
+	if (!res)
+		return (false);
+	usleep(duration * 1000);
 	return (true);
 }

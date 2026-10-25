@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/24 22:02:22 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/25 17:48:29 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,5 +44,8 @@ bool			init_dongles(t_dongle **dongles, int size);
 // pthread.c
 bool			thread_routine(t_coder **coders, t_args *args);
 bool			thread_join(t_coder *coders, t_args *args);
+
+// thread_operation
+bool			run_compile(long long time_diff, int id);
 
 #endif

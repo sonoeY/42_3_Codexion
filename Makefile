@@ -4,6 +4,7 @@ SRCS = src/main.c \
 		src/parse.c \
 		src/init.c \
 		src/pthread.c \
+		src/thread_operation.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
 CC = cc
