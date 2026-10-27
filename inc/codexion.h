@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/25 23:23:30 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/28 00:20:20 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ bool			parse_store_args(int argc, char **argv, t_args *args);
 // utils.c
 bool			ft_isdigit(int c);
 long long		get_time_ms(void);
-long long		get_tgap_ms(long long init_time);
+long long		get_diff_ms(long long init_time);
 
 // init.c;
 bool			init_coders(t_coder **coders, t_dongle *dongles, t_simulator *sim, int size);

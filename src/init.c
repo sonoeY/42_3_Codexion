@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/25 23:24:51 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/28 00:27:57 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ bool	init_coders(t_coder **coders, t_dongle *dongles, t_simulator *sim, int size
 	if (!*coders)
 		return (false);
 	i = 0;
+	//size == 1 は left_dongle == right_dongle のため、注意が必要。
 	while (i < size)
 	{
 		(*coders)[i].id = i + 1;

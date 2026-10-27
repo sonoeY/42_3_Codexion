@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/20 04:37:25 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/28 00:20:20 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ long long	get_time_ms(void)
 	return (curr);
 }
 
-long long	get_tgap_ms(long long init_time)
+long long	get_diff_ms(long long init_time)
 {
 	long long		curr;
 
@@ -50,6 +50,6 @@ long long	get_tgap_ms(long long init_time)
 
 // 	init_time = get_time_ms();
 // 	printf("%d\n", init_time);
-// 	printf("%d\n", get_tgap_ms(init_time));
+// 	printf("%d\n", get_diff_ms(init_time));
 // 	return (0);
 // }
