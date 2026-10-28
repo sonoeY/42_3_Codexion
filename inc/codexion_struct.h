@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/25 23:24:51 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/28 17:02:48 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ typedef struct s_simulator
 	t_dongle		*dongles;
 	long long		start_time;
 	bool			stop;
-	pthread_mutex_t	mtx_print;
+	pthread_mutex_t	mtx_sim;
 	// bool		is_finish;
 }				t_simulator;
 

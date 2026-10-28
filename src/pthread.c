@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/28 00:45:40 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/10/28 17:03:29 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,11 @@ static void	*routine(void *arg)
 	t_coder			*coder;
 	long long		time_st;
 	long long		dur;
-	pthread_mutex_t	*mtx_print;
+	pthread_mutex_t	*mtx_sim;
 
 	coder = arg;
 	time_st = coder->sim->start_time;
-	mtx_print = &coder->sim->mtx_print;
+	mtx_sim = &coder->sim->mtx_sim;
 
 	//check and get dongle -> id odd / even アクセスする順番変える。
 	while(1)
@@ -55,6 +55,9 @@ static void	*routine(void *arg)
 			{
 				coder->dgl_right->is_used = true;
 				coder->dgl_left->is_used = true;
+				pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
+				pthread_mutex_unlock(&coder->dgl_left->mtx_dgl);
+				break ;
 			}
 			pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
 			pthread_mutex_unlock(&coder->dgl_left->mtx_dgl);
@@ -67,18 +70,21 @@ static void	*routine(void *arg)
 			{
 				coder->dgl_left->is_used = true;
 				coder->dgl_right->is_used = true;
+				pthread_mutex_unlock(&coder->dgl_left->mtx_dgl);
+				pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
+				break ;
 			}
 			pthread_mutex_unlock(&coder->dgl_left->mtx_dgl);
 			pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
 		}
 	}
 
-	//compile　＊sim参照 mutex必要！
+	//compil
 	dur = coder->sim->args->time_to_compile;
-	if (!run_safe(mtx_print, *run_compile, time_st, coder->id, dur))
+	if (!run_safe(mtx_sim, *run_compile, time_st, coder->id, dur))
 		return (NULL);
 
-	//dongle release　＊sim参照・書き換え mutex必要！
+	//dongle release
 	pthread_mutex_lock(&coder->dgl_right->mtx_dgl);
 	pthread_mutex_lock(&coder->dgl_left->mtx_dgl);
 	coder->dgl_left->is_used = false;
@@ -90,17 +96,19 @@ static void	*routine(void *arg)
 	coder->compile_count++;
 	if (coder->compile_count == coder->sim->args->number_of_compiles_required)
 	{
+		pthread_mutex_lock(&coder->sim->mtx_sim);
 		coder->sim->stop = true;
+		pthread_mutex_unlock(&coder->sim->mtx_sim);
 		return (NULL);
 	}
 
 	//debug
 	dur = coder->sim->args->time_to_debug;
-	if (!run_safe(mtx_print, *run_debug, time_st, coder->id, dur))
+	if (!run_safe(mtx_sim, *run_debug, time_st, coder->id, dur))
 		return (NULL);
 	//refactoring
 	dur = coder->sim->args->time_to_refactor;
-	if (!run_safe(mtx_print, *run_refactor, time_st, coder->id, dur))
+	if (!run_safe(mtx_sim, *run_refactor, time_st, coder->id, dur))
 		return (NULL);
 	return (NULL);
 }
@@ -112,8 +120,6 @@ bool	thread_join(t_coder *coders, t_args *args)
 	i = 0;
 	while (i < args->number_of_coders)
 	{
-		// coders[i]
-		// *(coders + i)
 		if (pthread_join(coders[i].thread, NULL) != 0)
 			return (false);
 		i++;
