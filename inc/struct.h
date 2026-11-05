@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   codexion_struct.h                                  :+:      :+:    :+:   */
+/*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/28 17:02:48 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/06 02:49:25 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CODEXION_STRUCT_H
-# define CODEXION_STRUCT_H
+#ifndef STRUCT_H
+# define STRUCT_H
 
 typedef enum e_args_i		t_args_i;
 typedef struct s_args		t_args;
@@ -44,9 +44,16 @@ typedef struct s_args
 	char		*scheduler;
 }				t_args;
 
+typedef struct s_request
+{
+	t_coder	coder;
+	int		rank;
+}			t_request;
+
 typedef struct s_heap
 {
-	int		top;
+	t_request	coder[2];
+	int			size;
 }			t_heap;
 
 typedef struct s_dongle
@@ -54,7 +61,7 @@ typedef struct s_dongle
 	int				id;
 	bool			is_used;
 	long long		ready_at;
-	// t_heap			heap;
+	t_heap			heap;
 	pthread_mutex_t	mtx_dgl;
 }			t_dongle;
 
@@ -75,9 +82,8 @@ typedef struct s_simulator
 	t_coder			*coders;
 	t_dongle		*dongles;
 	long long		start_time;
-	bool			stop;
+	bool			is_stop;
 	pthread_mutex_t	mtx_sim;
-	// bool		is_finish;
 }				t_simulator;
 
 #endif

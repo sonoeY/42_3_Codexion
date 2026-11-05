@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/28 00:20:20 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/05 21:59:12 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # include <string.h>
 # include <sys/time.h>
 # include <unistd.h>
-# include "codexion_struct.h"
+# include "struct.h"
 
 # define PARSE_ERROR "Error: Invalid parameter\n"
 # define INIT_ERROR "Error: Dongle initialization is failed\n"
