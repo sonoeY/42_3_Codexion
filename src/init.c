@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/05 13:13:30 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/06 06:06:08 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 bool	init_coders(t_coder **coders, t_dongle *dongles, t_simulator *sim, int size)
 {
 	int			i;
-	int			tmp;
 
 	*coders = malloc(sizeof(t_coder) * size);
 	if (!*coders)
@@ -62,5 +61,5 @@ void	init_simulator(t_simulator *sim, t_args *args, t_coder *coders, t_dongle *d
 	sim->coders = coders;
 	sim->dongles = dongles;
 	sim->start_time = get_time_ms();
-	sim->stop = false;
+	sim->is_stop = false;
 }

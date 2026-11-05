@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/30 19:27:58 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/06 06:08:13 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ static void	*routine(void *arg)
 		if (coder->compile_count == coder->sim->args->number_of_compiles_required)
 		{
 			pthread_mutex_lock(&coder->sim->mtx_sim);
-			coder->sim->stop = true;
+			coder->sim->is_stop = true;
 			pthread_mutex_unlock(&coder->sim->mtx_sim);
 			return (NULL);
 		}
