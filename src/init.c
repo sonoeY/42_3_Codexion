@@ -6,13 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 09:51:35 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/08 14:35:43 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-bool	init_coders(t_coder **coders, t_dongle *dongles, t_simulator *sim, int size)
+bool	init_coders(t_coder **coders, t_dongle *dongles, t_table *table, int size)
 {
 	int			i;
 
@@ -35,7 +35,7 @@ bool	init_coders(t_coder **coders, t_dongle *dongles, t_simulator *sim, int size
 		}
 		(*coders)[i].dgl_right = &dongles[i];
 		(*coders)[i].last_compile_start = 0;
-		(*coders)[i].sim = sim;
+		(*coders)[i].table = table;
 		i++;
 	}
 	return (true);
@@ -54,17 +54,17 @@ bool	init_dongles(t_dongle **dongles, int size)
 		(*dongles)[i].id = i + 1;
 		(*dongles)[i].is_used = false;
 		(*dongles)[i].ready_at = 0;
-		// (*dongles)[i].heap = ;
+		(*dongles)[i].heap.size = 0;
 		i++;
 	}
 	return (true);
 }
 
-void	init_simulator(t_simulator *sim, t_args *args, t_coder *coders, t_dongle *dongles)
+void	init_table(t_table *table, t_args *args, t_coder *coders, t_dongle *dongles)
 {
-	sim->args = args;
-	sim->coders = coders;
-	sim->dongles = dongles;
-	sim->start_time = get_time_ms();
-	sim->is_stop = false;
+	table->args = args;
+	table->coders = coders;
+	table->dongles = dongles;
+	table->start_time = get_time_ms();
+	table->is_stop = false;
 }

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/06 06:05:26 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/08 15:08:57 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ typedef struct s_heap		t_heap;
 typedef struct s_coder		t_coder;
 typedef struct s_dongle		t_dongle;;
 typedef struct s_request	t_request;
-typedef struct s_simulator	t_simulator;
+typedef struct s_table		t_table;
 
 typedef enum e_args_i
 {
@@ -53,18 +53,18 @@ typedef struct s_coder
 	t_dongle	*dgl_right;
 	long long	last_compile_start;
 	int			compile_count;
-	t_simulator	*sim;
+	t_table		*table;
 }				t_coder;
 
 typedef struct s_request
 {
-	t_coder	coder;
+	t_coder	*coder;
 	int		rank;
 }			t_request;
 
 typedef struct s_heap
 {
-	t_request	coder[2];
+	t_request	coders[2];
 	int			size;
 }			t_heap;
 
@@ -77,14 +77,14 @@ typedef struct s_dongle
 	pthread_mutex_t	mtx_dgl;
 }			t_dongle;
 
-typedef struct s_simulator
+typedef struct s_table
 {
 	t_args			*args;
 	t_coder			*coders;
 	t_dongle		*dongles;
 	long long		start_time;
 	bool			is_stop;
-	pthread_mutex_t	mtx_sim;
-}				t_simulator;
+	pthread_mutex_t	mtx_table;
+}				t_table;
 
 #endif
