@@ -6,58 +6,50 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 15:10:25 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/08 21:46:42 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
 static int	error_exit(char *error_type, int status);
-static int	free_all_exit(t_coder *coders, t_dongle *dongles, int status);
-static int	destroy_all_exit(pthread_mutex_t *mtx, t_coder *coders, t_dongle *dongles, int status);
+static int	free_all_exit(t_coder *coders, t_dongle *dgls, int status);
+// static int	destroy_all_exit(pthread_mutex_t *mtx, t_coder *coders, t_dongle *dgls, int status);
 
 int	main(int argc, char **argv)
 {
 	t_args		args;
 	t_coder		*coders;
-	t_dongle	*dongles;
+	t_dongle	*dgls;
 	t_table		table;
+	int			initialized;
 
 	coders = NULL;
-	dongles = NULL;
+	dgls = NULL;
 
-	// parse:
 	if (!parse_store_args(argc, argv, &args))
 		return (error_exit(PARSE_ERROR, EXIT_FAILURE));
-
-	// init:
-	if (!init_dongles(&dongles, args.number_of_coders))
+	if (!init_dongles(&dgls, args.number_of_coders))
 		return (error_exit(INIT_ERROR, EXIT_FAILURE));
-	if (!init_coders(&coders, dongles, &table, args.number_of_coders))
-		return (free_all_exit(coders, dongles, EXIT_FAILURE));
-	init_table(&table, &args, coders, dongles);
+	if (!init_coders(&coders, dgls, &table, args.number_of_coders))
+		return (free_all_exit(coders, dgls, EXIT_FAILURE));
+	init_table(&table, &args, coders, dgls);
 
-	// init_mutex:
-	if (pthread_mutex_init(&table.mtx_table, NULL) != 0)
-		return (free_all_exit(coders, dongles, EXIT_FAILURE));
-	if (pthread_mutex_init(&dongles->mtx_dgl, NULL) != 0)
-		return (free_all_exit(coders, dongles, EXIT_FAILURE));
-
-	if (!thread_routine(&coders, &args))
-	{
-		thread_join(coders, &args);
-		return (destroy_all_exit(&table.mtx_table, coders, dongles, EXIT_FAILURE));
-	}
-	if (!thread_join(coders, &args))
-	{
-		//　thread 処理停止
-		return (destroy_all_exit(&table.mtx_table, coders, dongles, EXIT_FAILURE));
-	}
-
-	// It shall be safe to destroy an initialized mutex that is unlocked.
-	pthread_mutex_destroy(&table.mtx_table);
-	pthread_mutex_destroy(&dongles->mtx_dgl);
-	return (free_all_exit(coders, dongles, EXIT_SUCCESS));
+	initialized = init_mtxs(&table, dgls, args.number_of_coders);
+	if (initialized != args.number_of_coders + TABLE_MTX_NUM)
+		return (free_all_exit(coders, dgls, EXIT_FAILURE));
+	// if (!thread_routine(&coders, &args))
+	// {
+	// 	thread_join(coders, &args);
+	// 	return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
+	// }
+	// if (!thread_join(coders, &args))
+	// {
+	// 	//　thread 処理停止
+	// 	return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
+	// }
+	destroy_mtxs(&table, dgls, initialized);
+	return (free_all_exit(coders, dgls, EXIT_SUCCESS));
 }
 
 // int main(int argc, char **argv)
@@ -87,18 +79,18 @@ static int	error_exit(char *error_type, int status)
 	return (status);
 }
 
-static int	free_all_exit(t_coder *coders, t_dongle *dongles, int status)
+static int	free_all_exit(t_coder *coders, t_dongle *dgls, int status)
 {
 	if (coders)
 		free(coders);
-	if (dongles)
-		free(dongles);
+	if (dgls)
+		free(dgls);
 	return (status);
 }
 
-static int	destroy_all_exit(pthread_mutex_t *mtx, t_coder *coders, t_dongle *dongles, int status)
-{
-	//It shall be safe to destroy an initialized mutex that is unlocked.
-	pthread_mutex_destroy(&*mtx);
-	return (free_all_exit(coders, dongles, status));
-}
+// static int	destroy_all_exit(pthread_mutex_t *mtx, t_coder *coders, t_dongle *dgls, int status)
+// {
+// 	//It shall be safe to destroy an initialized mutex that is unlocked.
+// 	pthread_mutex_destroy(&*mtx);
+// 	return (free_all_exit(coders, dgls, status));
+// }

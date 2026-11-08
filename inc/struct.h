@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 15:08:57 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/08 20:50:21 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,21 @@ typedef struct s_table
 	t_dongle		*dongles;
 	long long		start_time;
 	bool			is_stop;
-	pthread_mutex_t	mtx_table;
+	pthread_mutex_t	mtx_tbl;
+	pthread_mutex_t	mtx_log;
 }				t_table;
+
+// typedef enum e_mtxs_i
+// {
+// 	MTX_TABLE = 0,
+// 	MTX_LOG,
+// }				t_args_i;
+
+// typedef struct s_mutex_set
+// {
+// 	pthread_mutex_t	**items;
+// 	int				count;
+// 	int				initialized;
+// }	t_mutex_set;
 
 #endif

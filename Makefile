@@ -2,9 +2,10 @@ NAME = codexion
 INC	= -I inc
 SRCS = src/main.c \
 		src/parse.c \
-		src/init.c \
-		src/pthread.c \
-		src/thread_operation.c \
+		src/init_struct.c \
+		src/init_destroy_mtx.c \
+		src/thread_run.c \
+		src/thread_log.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
 CC = cc

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 10:08:04 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/08 21:28:27 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,28 +27,41 @@
 # define INIT_ERROR "Error: Dongle initialization is failed\n"
 # define CLEANUP_ERROR "Error: Mutex destruction is failed\n"
 # define ERROR -1
+# define SUCCESS 0
+# define TABLE_MTX_NUM 2
+
+# define GET_DONGLE "get dongle"
+# define COMPILE "compile"
+# define DEBUG "debug"
+# define REFACTOR "refactor"
+# define BURNOUT "burn out"
 
 // parse.c
-bool			parse_store_args(int argc, char **argv, t_args *args);
+bool		parse_store_args(int argc, char **argv, t_args *args);
 
 // utils.c
-bool			ft_isdigit(int c);
-long long		get_time_ms(void);
-long long		get_diff_ms(long long init_time);
+bool		ft_isdigit(int c);
+long long	get_time_ms(void);
+long long	get_diff_ms(long long init_time);
+bool		check_flag_stop_safe(t_table *tbl);
 
-// init.c;
-bool			init_coders(t_coder **coders, t_dongle *dongles, t_table *table, int size);
-void			init_table(t_table *table, t_args *args, t_coder *coders, t_dongle *dongles);
-bool			init_dongles(t_dongle **dongles, int size);
+// init_struct.c;
+bool		init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size);
+void		init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls);
+bool		init_dongles(t_dongle **dgls, int size);
+
+// init_destroy_mtx.c
+int			init_mtxs(t_table *tbl, t_dongle *dgls, int size);
+void		destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized);
 
 // pthread.c
-bool			thread_routine(t_coder **coders, t_args *args);
-bool			thread_join(t_coder *coders, t_args *args);
+bool		thread_routine(t_coder **cdrs, t_args *args);
+bool		thread_join(t_coder *cdrs, t_args *args);
 
 // thread_operation
-// bool			run_get_dgl(long long time_st, int id, t_dongle d_left, t_dongle d_right);
-bool			run_compile(long long time_diff, int id);
-bool			run_debug(long long time_st, int id);
-bool			run_refactor(long long time_st, int id);
+bool		run_compile(t_coder *coder, char *act, t_table *tbl, int id);
+bool		run_debug(char *act, t_table *tbl, int id);
+bool		run_refactor(char *act, t_table *tbl, int id);
+int			print_log_safe(char *act, t_table *tbl, int id);
 
 #endif
