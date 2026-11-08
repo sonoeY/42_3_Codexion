@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/10/25 17:52:46 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/08 09:32:23 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,6 @@ static int	check_convert_num(const char *str, bool *status)
 	int	num;
 
 	num = 0;
-	// 0200 -> 200 として受け取られる。
 	if (!is_digit_only(str) || is_overflow(str))
 	{
 		*status = false;
