@@ -6,13 +6,27 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 21:15:26 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/10 05:56:28 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
+static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size);
+static bool	init_dongles(t_dongle **dgls, int size);
+static bool	init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls);
+
+bool	init_sim_data(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
+{
+	if (!init_dongles(&dgls, args->number_of_coders))
+		return (false);
+	if (!init_coders(&cdrs, dgls, &tbl, args->number_of_coders))
+		return (false);
+	init_table(&tbl, &args, cdrs, dgls);
+	return (true);
+}
+
+static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
 {
 	int			i;
 
@@ -40,7 +54,7 @@ bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
 	return (true);
 }
 
-bool	init_dongles(t_dongle **dgls, int size)
+static bool	init_dongles(t_dongle **dgls, int size)
 {
 	int	i;
 
@@ -59,33 +73,14 @@ bool	init_dongles(t_dongle **dgls, int size)
 	return (true);
 }
 
-void	init_table(t_table *table, t_args *args, t_coder *cdrs, t_dongle *dgls)
+static bool	init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls)
 {
-	table->args = args;
-	table->coders = cdrs;
-	table->dongles = dgls;
-	table->start_time = get_time_ms();
-	table->is_stop = false;
+	if (!tbl || !args || !cdrs || !dgls)
+		return (false);
+	tbl->args = args;
+	tbl->coders = cdrs;
+	tbl->dongles = dgls;
+	tbl->start_time = get_time_ms();
+	tbl->is_stop = false;
+	return (true);
 }
-
-// bool	init_mtx_set(t_mutex_set *mtxs, t_table tbl, t_args args)
-// {
-// 	int	size;
-// 	int	i;
-
-// 	size = 2 + (args.number_of_coders);
-// 	(*mtxs).items = malloc(sizeof((*mtxs).items) * size);
-// 	if (!(*mtxs).items)
-// 		return (false);
-// 	(*mtxs).items[MTX_TABLE] = &tbl.mtx_tbl;
-// 	(*mtxs).items[MTX_LOG] = &tbl.mtx_log;
-// 	i = 0;
-// 	while (i < size)
-// 	{
-// 		(*mtxs).items[MTX_LOG + i] = &tbl.dongles[i].mtx_dgl;
-// 		i++;
-// 	}
-// 	(*mtxs).count = 0;
-// 	(*mtxs).initialized = 0;
-// 	return (true);
-// }

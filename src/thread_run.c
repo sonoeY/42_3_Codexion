@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pthread.c                                          :+:      :+:    :+:   */
+/*   thread_run.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 19:43:59 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/10 02:06:01 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	*routine(void *arg);
 // static bool	get_dgl_safe(t_coder *coder);
-static bool	check_flag_stop_safe(t_table *table);
+// static bool	check_flag_stop_safe(t_table *table);
 // static bool	is_dgl_available(t_dongle *dgl_l, t_dongle *dgl_r, t_coder *coder);
 bool		thread_join(t_coder *cdrs, t_args *args);
 
@@ -111,17 +111,17 @@ static void	*routine(void *arg)
 // 	return (true);
 // }
 
-static bool	check_flag_stop_safe(t_table *table)
-{
-	pthread_mutex_lock(&table->mtx_tbl);
-	if (table->is_stop == true)
-	{
-		pthread_mutex_unlock(&table->mtx_tbl);
-		return (true);
-	}
-	pthread_mutex_unlock(&table->mtx_tbl);
-	return (false);
-}
+// static bool	check_flag_stop_safe(t_table *table)
+// {
+// 	pthread_mutex_lock(&table->mtx_tbl);
+// 	if (table->is_stop == true)
+// 	{
+// 		pthread_mutex_unlock(&table->mtx_tbl);
+// 		return (true);
+// 	}
+// 	pthread_mutex_unlock(&table->mtx_tbl);
+// 	return (false);
+// }
 
 // static bool	is_dgl_available(t_dongle *dgl_l, t_dongle *dgl_r, t_coder *coder)
 // {

@@ -6,50 +6,53 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 21:46:42 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/10 06:11:28 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
 static int	error_exit(char *error_type, int status);
-static int	free_all_exit(t_coder *coders, t_dongle *dgls, int status);
+static int	free_error_exit(t_coder *cdrs, t_dongle *dgls, char *error_type, int status);
+// static int	free_all_exit(t_coder *coders, t_dongle *dgls, int status);
 // static int	destroy_all_exit(pthread_mutex_t *mtx, t_coder *coders, t_dongle *dgls, int status);
+
+
 
 int	main(int argc, char **argv)
 {
 	t_args		args;
+	t_table		table;
 	t_coder		*coders;
 	t_dongle	*dgls;
-	t_table		table;
-	int			initialized;
+	int			initialized_mtx;
+	int			initialized_thd;
 
 	coders = NULL;
 	dgls = NULL;
 
 	if (!parse_store_args(argc, argv, &args))
 		return (error_exit(PARSE_ERROR, EXIT_FAILURE));
-	if (!init_dongles(&dgls, args.number_of_coders))
-		return (error_exit(INIT_ERROR, EXIT_FAILURE));
-	if (!init_coders(&coders, dgls, &table, args.number_of_coders))
-		return (free_all_exit(coders, dgls, EXIT_FAILURE));
-	init_table(&table, &args, coders, dgls);
+	if (!init_sim_data(&table, &args, &coders, &dgls))
+		return (free_error_exit(coders, dgls, INITS_ERROR, EXIT_FAILURE));
+	initialized_mtx = init_mtxs(&table, dgls, args.number_of_coders);
+	if (initialized_mtx != (args.number_of_coders + TABLE_MTX_NUM))
+		return (free_error_exit(coders, dgls, INITS_ERROR, EXIT_FAILURE));
 
-	initialized = init_mtxs(&table, dgls, args.number_of_coders);
-	if (initialized != args.number_of_coders + TABLE_MTX_NUM)
-		return (free_all_exit(coders, dgls, EXIT_FAILURE));
-	// if (!thread_routine(&coders, &args))
-	// {
-	// 	thread_join(coders, &args);
-	// 	return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
-	// }
-	// if (!thread_join(coders, &args))
-	// {
-	// 	//　thread 処理停止
-	// 	return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
-	// }
-	destroy_mtxs(&table, dgls, initialized);
-	return (free_all_exit(coders, dgls, EXIT_SUCCESS));
+	initialized_thd = thread_routine(&coders, &args);
+	
+	{
+		thread_join(coders, &args);
+		return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
+	}
+	if (!thread_join(coders, &args))
+	{
+		//　thread 処理停止
+		return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
+	}
+
+	destroy_mtxs(&table, dgls, initialized_mtx);
+	return (free_error_exit(coders, dgls, "success\n", EXIT_SUCCESS));
 }
 
 // int main(int argc, char **argv)
@@ -79,14 +82,23 @@ static int	error_exit(char *error_type, int status)
 	return (status);
 }
 
-static int	free_all_exit(t_coder *coders, t_dongle *dgls, int status)
+static int	free_error_exit(t_coder *cdrs, t_dongle *dgls, char *error_type, int status)
 {
-	if (coders)
-		free(coders);
+	if (cdrs)
+		free(cdrs);
 	if (dgls)
 		free(dgls);
-	return (status);
+	return (error_exit(error_type, status));
 }
+
+// static int	free_all_exit(t_coder *coders, t_dongle *dgls, int status)
+// {
+// 	if (coders)
+// 		free(coders);
+// 	if (dgls)
+// 		free(dgls);
+// 	return (status);
+// }
 
 // static int	destroy_all_exit(pthread_mutex_t *mtx, t_coder *coders, t_dongle *dgls, int status)
 // {
