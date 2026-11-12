@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/10 02:06:01 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/12 20:36:53 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,25 @@ bool		thread_join(t_coder *cdrs, t_args *args);
 //whether success or failed, free will always occur in main function
 bool	thread_routine(t_coder **cdrs, t_args *args)
 {
-	int		i;
+	int	i;
 
 	i = 0;
+	if (args->number_of_coders == 1)
+	{
+		printf("this is solo action\n");
+		printf("ID: %d\n", (*cdrs)[i].id);
+		return (true);
+	}
 	while (i < args->number_of_coders)
 	{
 		if (pthread_create(&(*cdrs)[i].thread, NULL, routine, &(*cdrs)[i]) != 0)
-			return (false);
+			break ;
 		i++;
+	}
+	while (i - 1 >= 0)
+	{
+		pthread_join((*cdrs)[i - 1].thread, NULL);
+		i--;
 	}
 	return (true);
 }
@@ -41,23 +52,19 @@ static void	*routine(void *arg)
 	coder = (t_coder *)arg;
 	// time_st = coder->table->start_time;
 
-	while (!check_flag_stop_safe(coder->table))
-	{
-		if (check_flag_stop_safe(coder->table))
-			return (NULL);
-		if (coder->table->args->number_of_coders == 1)
-		{
-			// action for solo;
-			return (NULL);
-		}
+	// while (!check_flag_stop_safe(coder->table))
+	// {
+	// 	if (check_flag_stop_safe(coder->table))
+	// 		return (NULL);
+
 		// 左右dongleのheapへ要求登録（FIFO / EDF）
 		// if (!get_dgl_safe(coder))
 		// {
 		// 	//clear dgl request queue
 		// 	return (NULL);
 		// }
-		if (!run_compile(coder, COMPILE, coder->table, coder->id))
-			return (NULL);
+		// if (!run_compile(coder, COMPILE, coder->table, coder->id))
+		// 	return (NULL);
 
 		// pthread_mutex_lock(&coder->dgl_right->mtx_dgl);
 		// pthread_mutex_lock(&coder->dgl_left->mtx_dgl);
@@ -68,19 +75,22 @@ static void	*routine(void *arg)
 		// pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
 		// pthread_mutex_unlock(&coder->dgl_left->mtx_dgl);
 
-		if (coder->compile_count == coder->table->args->number_of_compiles_required)
-		{
-			pthread_mutex_lock(&coder->table->mtx_tbl);
-			coder->table->is_stop = true;
-			pthread_mutex_unlock(&coder->table->mtx_tbl);
-			return (NULL);
-		}
+	// 	if (coder->compile_count == coder->table->args->number_of_compiles_required)
+	// 	{
+	// 		pthread_mutex_lock(&coder->table->mtx_tbl);
+	// 		coder->table->is_stop = true;
+	// 		pthread_mutex_unlock(&coder->table->mtx_tbl);
+	// 		return (NULL);
+	// 	}
 
-		if (!run_debug(DEBUG, coder->table, coder->id))
-			return (NULL);
-		if (!run_refactor(REFACTOR, coder->table, coder->id))
-			return (NULL);
-	}
+	// 	if (!run_debug(DEBUG, coder->table, coder->id))
+	// 		return (NULL);
+	// 	if (!run_refactor(REFACTOR, coder->table, coder->id))
+	// 		return (NULL);
+	// }
+	// pthread_mutex_lock(&coder->table->mtx_log);
+	// printf("ok\n");
+	// pthread_mutex_unlock(&coder->table->mtx_log);
 	return (NULL);
 }
 

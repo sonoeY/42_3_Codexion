@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/10 03:11:31 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/12 20:26:09 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@
 # include "struct.h"
 
 # define PARSE_ERROR "Error: Invalid parameter\n"
-# define INITS_ERROR "Error: failed to initializing data\n"
+# define INITS_ERROR "Error: failed when initializing struct or mutex\n"
+# define THRED_ERROR "Error: failed when running multi threads\n"
 # define ERROR -1
 # define SUCCESS 0
 # define TABLE_MTX_NUM 2

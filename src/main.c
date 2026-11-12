@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/10 06:11:28 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/12 20:31:19 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ int	main(int argc, char **argv)
 	t_coder		*coders;
 	t_dongle	*dgls;
 	int			initialized_mtx;
-	int			initialized_thd;
 
 	coders = NULL;
 	dgls = NULL;
@@ -39,18 +38,22 @@ int	main(int argc, char **argv)
 	if (initialized_mtx != (args.number_of_coders + TABLE_MTX_NUM))
 		return (free_error_exit(coders, dgls, INITS_ERROR, EXIT_FAILURE));
 
-	initialized_thd = thread_routine(&coders, &args);
+	if (!thread_routine(&coders, &args))
+	{
+		destroy_mtxs(&table, dgls, initialized_mtx);
+		return (free_error_exit(coders, dgls, THRED_ERROR, EXIT_FAILURE));
+	}
 	
-	{
-		thread_join(coders, &args);
-		return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
-	}
-	if (!thread_join(coders, &args))
-	{
-		//　thread 処理停止
-		return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
-	}
-
+	// initialized_thd = thread_routine(&coders, &args);
+	// {
+	// 	thread_join(coders, &args);
+	// 	return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
+	// }
+	// if (!thread_join(coders, &args))
+	// {
+	// 	//　thread 処理停止
+	// 	return (destroy_all_exit(&table.mtx_tbl, coders, dgls, EXIT_FAILURE));
+	// }
 	destroy_mtxs(&table, dgls, initialized_mtx);
 	return (free_error_exit(coders, dgls, "success\n", EXIT_SUCCESS));
 }

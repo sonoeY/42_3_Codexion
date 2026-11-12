@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/10 05:56:28 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/12 20:29:06 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,11 @@ static bool	init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls
 
 bool	init_sim_data(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
 {
-	if (!init_dongles(&dgls, args->number_of_coders))
+	if (!init_dongles(dgls, args->number_of_coders))
 		return (false);
-	if (!init_coders(&cdrs, dgls, &tbl, args->number_of_coders))
+	if (!init_coders(cdrs, *dgls, tbl, args->number_of_coders))
 		return (false);
-	init_table(&tbl, &args, cdrs, dgls);
+	init_table(tbl, args, *cdrs, *dgls);
 	return (true);
 }
 
