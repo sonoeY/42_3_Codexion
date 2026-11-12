@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/12 20:26:09 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/12 21:28:50 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,11 +49,13 @@ bool		init_sim_data(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
 int			init_mtxs(t_table *tbl, t_dongle *dgls, int size);
 void		destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized);
 
-// pthread.c
-bool		thread_routine(t_coder **cdrs, t_args *args);
-bool		thread_join(t_coder *cdrs, t_args *args);
+// thread_run.c
+bool		thread_routine(t_coder **cdrs, t_args *args, t_table *tbl);
+// bool		thread_join(t_coder *cdrs, t_args *args);
 
-// thread_operation
+// thread_helper.c
+
+// thread_log.c
 bool		run_compile(t_coder *coder, char *act, t_table *tbl, int id);
 bool		run_debug(char *act, t_table *tbl, int id);
 bool		run_refactor(char *act, t_table *tbl, int id);

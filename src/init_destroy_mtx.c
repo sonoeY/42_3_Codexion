@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 19:26:23 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 21:46:11 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/12 22:41:01 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,19 +35,19 @@ int	init_mtxs(t_table *tbl, t_dongle *dgls, int size)
 void	destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized)
 {
 
-	if (initialized == 0)
-		return ;
+	// if (initialized == 0)
+	// 	return ;
 	if (initialized > TABLE_MTX_NUM)
 	{
-		pthread_mutex_destroy(&dgls[initialized].mtx_dgl);
 		initialized--;
+		pthread_mutex_destroy(&dgls[initialized - TABLE_MTX_NUM].mtx_dgl);
 	}
-	if (initialized == TABLE_MTX_NUM)
+	if (initialized == 2)
 	{
-		pthread_mutex_destroy(&tbl->mtx_tbl);
+		pthread_mutex_destroy(&tbl->mtx_log);
 		initialized--;
 	}
-	else
-		pthread_mutex_destroy(&tbl->mtx_log);
+	if (initialized == 1)
+		pthread_mutex_destroy(&tbl->mtx_tbl);
 	return ;
 }
