@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/12 22:25:19 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/15 12:52:05 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,19 @@ static void	*monitor_routine(void *arg)
 	t_table	*table;
 
 	table = (t_table *)arg;
-	printf("====this is monitor routine====\n");
-	printf("is stop: %d\n", table->is_stop);
+	while (is_stop flagがfalseの間)
+	{
+		// coder 毎の last_compile_startを取得しdeadline確認
+		// if (deadline 超えてるcoder いる)
+			// burn out log　出力　(log mutex lock&unlockで安全に出力
+			break ;
+		if (全coder compile 回数満たしてる)
+			break ;
+		usleep(1000);
+	}
+	pthread_mutex_lock(&table->mtx_tbl);
+	table->is_stop = true;
+	pthread_mutex_unlock(&table->mtx_tbl);
 	return (NULL);
 }
 
