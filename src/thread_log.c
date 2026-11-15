@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:32:56 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 21:18:12 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/15 17:51:20 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,9 @@ bool	run_compile(t_coder *coder, char *act, t_table *tbl, int id)
 	if (print_log_safe(act, tbl, id) != 0)
 		return (false);
 	usleep(tbl->args->time_to_compile * 1000);
+	pthread_mutex_lock(&coder->table->mtx_count);
 	coder->compile_count++;
+	pthread_mutex_unlock(&coder->table->mtx_count);
 	return (true);
 }
 

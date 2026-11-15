@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 19:26:23 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/12 22:41:01 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/15 16:25:49 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	init_mtxs(t_table *tbl, t_dongle *dgls, int size)
 	int	i;
 
 	i = 0;
-	if (pthread_mutex_init(&tbl->mtx_tbl, NULL) != 0)
+	if (pthread_mutex_init(&tbl->mtx_stop, NULL) != 0)
 		return (i);
 	i++;
 	if (pthread_mutex_init(&tbl->mtx_log, NULL) != 0)
@@ -48,6 +48,6 @@ void	destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized)
 		initialized--;
 	}
 	if (initialized == 1)
-		pthread_mutex_destroy(&tbl->mtx_tbl);
+		pthread_mutex_destroy(&tbl->mtx_stop);
 	return ;
 }

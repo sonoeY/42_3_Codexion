@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/12 21:28:50 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/15 15:24:37 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,6 @@ bool		parse_store_args(int argc, char **argv, t_args *args);
 
 // init_struct.c;
 bool		init_sim_data(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls);
-// bool		init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size);
-// void		init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls);
-// bool		init_dongles(t_dongle **dgls, int size);
 
 // init_destroy_mtx.c
 int			init_mtxs(t_table *tbl, t_dongle *dgls, int size);
@@ -51,9 +48,10 @@ void		destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized);
 
 // thread_run.c
 bool		thread_routine(t_coder **cdrs, t_args *args, t_table *tbl);
-// bool		thread_join(t_coder *cdrs, t_args *args);
 
-// thread_helper.c
+// thread_routine.c
+void		*monitor_routine(void *arg);
+void		*coder_routine(void *arg);
 
 // thread_log.c
 bool		run_compile(t_coder *coder, char *act, t_table *tbl, int id);

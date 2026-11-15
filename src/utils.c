@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 21:27:45 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/15 16:25:49 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,12 @@ long long	get_diff_ms(long long init_time)
 
 bool	check_flag_stop_safe(t_table *tbl)
 {
-	pthread_mutex_lock(&tbl->mtx_tbl);
+	pthread_mutex_lock(&tbl->mtx_stop);
 	if (tbl->is_stop == true)
 	{
-		pthread_mutex_unlock(&tbl->mtx_tbl);
+		pthread_mutex_unlock(&tbl->mtx_stop);
 		return (true);
 	}
-	pthread_mutex_unlock(&tbl->mtx_tbl);
+	pthread_mutex_unlock(&tbl->mtx_stop);
 	return (false);
 }

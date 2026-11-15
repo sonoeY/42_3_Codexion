@@ -6,6 +6,7 @@ SRCS = src/main.c \
 		src/init_destroy_mtx.c \
 		src/thread_run.c \
 		src/thread_log.c \
+		src/thread_routine.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
 CC = cc
@@ -28,5 +29,7 @@ clean:
 
 fclean: clean
 	rm -rf $(NAME)
+# debug: CFAGS += -g -O0 -fsanitize=address
+# debug: all
 
 re: fclean all
