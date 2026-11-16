@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:32:56 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/16 20:32:35 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/16 22:00:42 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,6 @@ bool	run_compile(t_coder *coder, char *act, t_table *tbl, int id)
 
 bool	run_debug(char *act, t_table *tbl, int id)
 {
-	if (check_flag_stop_safe(tbl))
-		return (false);
 	if (print_log_safe(act, tbl, id) != 0)
 		return (false);
 	usleep(tbl->args->time_to_debug * 1000);
@@ -40,8 +38,6 @@ bool	run_debug(char *act, t_table *tbl, int id)
 
 bool	run_refactor(char *act, t_table *tbl, int id)
 {
-	if (check_flag_stop_safe(tbl))
-		return (false);
 	if (print_log_safe(act, tbl, id) != 0)
 		return (false);
 	usleep(tbl->args->time_to_refactor * 1000);
@@ -56,6 +52,12 @@ int	print_log_safe(char *act, t_table *tbl, int id)
 	time_st = tbl->start_time;
 	res = 0;
 	pthread_mutex_lock(&tbl->mtx_log);
+	// block print()
+	if (check_flag_stop_safe(tbl))
+	{
+		pthread_mutex_unlock(&tbl->mtx_log);
+		return (ERROR);
+	}
 	if (strcmp(act, GET_DONGLE) == 0)
 		res = printf("%lld %d has taken a dongle\n", get_diff_ms(time_st), id);
 	else if (strcmp(act, COMPILE) == 0)
@@ -69,7 +71,6 @@ int	print_log_safe(char *act, t_table *tbl, int id)
 	else
 		res = ERROR;
 	pthread_mutex_unlock(&tbl->mtx_log);
-	// printf("%s: %d\n", act, res);
 	if (res < 0)
 		return (ERROR);
 	return (SUCCESS);
