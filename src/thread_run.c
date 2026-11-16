@@ -6,26 +6,32 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/15 20:15:57 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/16 21:17:48 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-//whether success or failed, free will always occur in main function
+static bool	check_counts_safe(t_table *table);
+static bool	check_burnout_safe(t_table *table);
+
+// core function
 bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 {
-	// pthread_t	monitor_thread;
+	void		*(*routine)(void *);
+	pthread_t	monitor_thread;
 	int			i;
 
 	i = 0;
-	// if (pthread_create(&monitor_thread, NULL, monitor_routine, &tbl) != 0)
-	// 	return (false);
+	if (pthread_create(&monitor_thread, NULL, monitor_routine, tbl) != 0)
+		return (false);
 	if (args->number_of_coders == 1)
-		printf("id: %d | this is solo action | is_stop:%d\n", cdrs[i]->id, tbl->is_stop);
-	while (args->number_of_coders > 1 && i < args->number_of_coders)
+		routine = solo_routine;
+	else
+		routine = coder_routine;
+	while (i < args->number_of_coders)
 	{
-		if (pthread_create(&(*cdrs)[i].thread, NULL, coder_routine, &(*cdrs)[i]) != 0)
+		if (pthread_create(&(*cdrs)[i].thread, NULL, routine, &(*cdrs)[i]) != 0)
 			break ;
 		i++;
 	}
@@ -34,6 +40,74 @@ bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 		pthread_join((*cdrs)[i - 1].thread, NULL);
 		i--;
 	}
-	// pthread_join(monitor_thread, NULL);
+	pthread_join(monitor_thread, NULL);
 	return (true);
+}
+
+// monitor routine
+void	*monitor_routine(void *arg)
+{
+	t_table	*table;
+
+	table = (t_table *)arg;
+	while (!check_flag_stop_safe(table))
+	{
+		if (check_burnout_safe(table) || check_counts_safe(table))
+			break ;
+		usleep(1000);
+	}
+	pthread_mutex_lock(&table->mtx_stop);
+	table->is_stop = true;
+	pthread_mutex_unlock(&table->mtx_stop);
+	return (NULL);
+}
+
+static bool	check_counts_safe(t_table *table)
+{
+	// t_coder	*coder;
+	int		required;
+	int		i;
+
+	required = table->args->number_of_compiles_required;
+	i = 0;
+	pthread_mutex_lock(&table->mtx_count);
+	while (i < table->args->number_of_coders)
+	{
+		if (table->coders[i].compile_count < required)
+		{
+			pthread_mutex_unlock(&table->mtx_count);
+			return (false);
+		}
+		i++;
+	}
+	pthread_mutex_unlock(&table->mtx_count);
+	return (true);
+}
+
+static bool	check_burnout_safe(t_table *table)
+{
+	t_coder		*cdr;
+	long long	time_st;
+	int			deadline;
+	int			i;
+
+	cdr = table->coders;
+	time_st = table->start_time;
+	deadline = table->args->time_to_burnout;
+	i = 0;
+	pthread_mutex_lock(&table->mtx_count);
+	while (i < table->args->number_of_coders)
+	{
+		if (get_diff_ms(time_st) - (cdr[i].last_compile_start) >= deadline)
+		{
+			pthread_mutex_unlock(&table->mtx_count);
+			print_log_safe(BURNOUT, table, table->coders[i].id);
+			// if (print_log_safe(BURNOUT, table, table->coders[i].id) != 0)
+			// 	return (false);
+			return (true);
+		}
+		i++;
+	}
+	pthread_mutex_unlock(&table->mtx_count);
+	return (false);
 }
