@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/15 15:24:37 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/16 21:05:05 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 # define THRED_ERROR "Error: failed when running multi threads\n"
 # define ERROR -1
 # define SUCCESS 0
-# define TABLE_MTX_NUM 2
+# define TABLE_MTX_NUM 3
 
 # define GET_DONGLE "get dongle"
 # define COMPILE "compile"
@@ -52,6 +52,7 @@ bool		thread_routine(t_coder **cdrs, t_args *args, t_table *tbl);
 // thread_routine.c
 void		*monitor_routine(void *arg);
 void		*coder_routine(void *arg);
+void		*solo_routine(void *arg);
 
 // thread_log.c
 bool		run_compile(t_coder *coder, char *act, t_table *tbl, int id);

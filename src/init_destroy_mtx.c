@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 19:26:23 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/15 16:25:49 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/16 19:25:59 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,9 @@ int	init_mtxs(t_table *tbl, t_dongle *dgls, int size)
 	if (pthread_mutex_init(&tbl->mtx_log, NULL) != 0)
 		return (i);
 	i++;
+	if (pthread_mutex_init(&tbl->mtx_count, NULL) != 0)
+		return (i);
+	i++;
 	while (i - TABLE_MTX_NUM < size)
 	{
 		if (pthread_mutex_init(&dgls[i - TABLE_MTX_NUM].mtx_dgl, NULL) != 0)
@@ -35,12 +38,17 @@ int	init_mtxs(t_table *tbl, t_dongle *dgls, int size)
 void	destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized)
 {
 
-	// if (initialized == 0)
-	// 	return ;
+	if (initialized == 0)
+		return ;
 	if (initialized > TABLE_MTX_NUM)
 	{
 		initialized--;
 		pthread_mutex_destroy(&dgls[initialized - TABLE_MTX_NUM].mtx_dgl);
+	}
+	if (initialized == 3)
+	{
+		pthread_mutex_destroy(&tbl->mtx_count);
+		initialized--;
 	}
 	if (initialized == 2)
 	{

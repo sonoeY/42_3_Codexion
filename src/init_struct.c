@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/12 20:29:06 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/16 19:57:21 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
 	i = 0;
 	while (i < size)
 	{
+		(*cdrs)[i].id = i + 1;
 		if (size == 1)
 			(*cdrs)[i].dgl_left = NULL;
 		else
@@ -45,9 +46,9 @@ static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
 			else
 				(*cdrs)[i].dgl_left = &dgls[i - 1];
 		}
-		(*cdrs)[i].id = i + 1;
 		(*cdrs)[i].dgl_right = &dgls[i];
 		(*cdrs)[i].last_compile_start = 0;
+		(*cdrs)[i].compile_count = 0;
 		(*cdrs)[i].table = tbl;
 		i++;
 	}
