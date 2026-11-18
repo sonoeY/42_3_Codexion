@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/15 21:21:05 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/19 02:09:10 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ typedef enum e_args_i		t_args_i;
 typedef struct s_args		t_args;
 typedef struct s_heap		t_heap;
 typedef struct s_coder		t_coder;
-typedef struct s_dongle		t_dongle;;
+typedef struct s_dongle		t_dongle;
 typedef struct s_request	t_request;
 typedef struct s_table		t_table;
 
@@ -29,7 +29,7 @@ typedef enum e_args_i
 	TIME_DEBUG,
 	TIME_REFACTOR,
 	REQUIRED_COMPILES,
-	DOGLE_COOLDOWN,
+	DONGLE_COOLDOWN,
 	SCHEDULER
 }				t_args_i;
 
@@ -58,8 +58,10 @@ typedef struct s_coder
 
 typedef struct s_request
 {
-	t_coder	*coder;
-	int		rank;
+	// t_coder	*coder;
+	// int		rank;
+	// t_coder		*coder;
+	// long long	deadline;
 }			t_request;
 
 typedef struct s_heap

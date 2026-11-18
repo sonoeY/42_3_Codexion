@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/08 09:32:23 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/19 02:09:26 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static void	store_num_args(size_t i, int value, t_args *args)
 		args->time_to_refactor = value;
 	if (i == REQUIRED_COMPILES)
 		args->number_of_compiles_required = value;
-	if (i == DOGLE_COOLDOWN)
+	if (i == DONGLE_COOLDOWN)
 		args->dongle_cooldown = value;
 	return ;
 }

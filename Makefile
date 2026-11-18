@@ -6,7 +6,9 @@ SRCS = src/main.c \
 		src/init_destroy_mtx.c \
 		src/thread_run.c \
 		src/thread_log.c \
-		src/thread_routine.c \
+		src/thread_coder_routine.c \
+# 		src/thread_dongles.c \
+# 		src/dongle_queue.c \
 		src/utils.c
 OBJS = $(SRCS:.c=.o)
 CC = cc

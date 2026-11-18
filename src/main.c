@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/18 23:50:52 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/19 02:06:31 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	main(int argc, char **argv)
 	if (!thread_routine(&coders, &args, &table))
 	{
 		destroy_mtxs(&table, dgls, initialized_mtx);
-		return (free_escape(coders, dgls, THRED_ERROR, EXIT_FAILURE));
+		return (free_escape(coders, dgls, THREAD_ERROR, EXIT_FAILURE));
 	}
 	destroy_mtxs(&table, dgls, initialized_mtx);
 	return (free_escape(coders, dgls, "success\n", EXIT_SUCCESS));
