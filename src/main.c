@@ -6,14 +6,14 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/12 22:40:12 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:50:52 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static int	escape(char *e_type, int status);
-static int	free_escape(t_coder *cdrs, t_dongle *dgls, char *e_type, int status);
+static int	escape(char *error, int status);
+static int	free_escape(t_coder *cdrs, t_dongle *dgls, char *error, int status);
 
 int	main(int argc, char **argv)
 {
@@ -25,14 +25,16 @@ int	main(int argc, char **argv)
 
 	coders = NULL;
 	dgls = NULL;
-
 	if (!parse_store_args(argc, argv, &args))
 		return (escape(PARSE_ERROR, EXIT_FAILURE));
-	if (!init_sim_data(&table, &args, &coders, &dgls))
+	if (!set_table(&table, &args, &coders, &dgls))
 		return (free_escape(coders, dgls, INITS_ERROR, EXIT_FAILURE));
 	initialized_mtx = init_mtxs(&table, dgls, args.number_of_coders);
 	if (initialized_mtx != (args.number_of_coders + TABLE_MTX_NUM))
+	{
+		destroy_mtxs(&table, dgls, initialized_mtx);
 		return (free_escape(coders, dgls, INITS_ERROR, EXIT_FAILURE));
+	}
 	if (!thread_routine(&coders, &args, &table))
 	{
 		destroy_mtxs(&table, dgls, initialized_mtx);
@@ -42,19 +44,19 @@ int	main(int argc, char **argv)
 	return (free_escape(coders, dgls, "success\n", EXIT_SUCCESS));
 }
 
-static int	escape(char *e_type, int status)
+static int	escape(char *error, int status)
 {
-	fprintf(stderr, "%s", e_type);
+	fprintf(stderr, "%s", error);
 	return (status);
 }
 
-static int	free_escape(t_coder *cdrs, t_dongle *dgls, char *e_type, int status)
+static int	free_escape(t_coder *cdrs, t_dongle *dgls, char *error, int status)
 {
 	if (cdrs)
 		free(cdrs);
 	if (dgls)
 		free(dgls);
-	return (escape(e_type, status));
+	return (escape(error, status));
 }
 
 // int main(int argc, char **argv)

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/16 19:57:21 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:46:41 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,15 @@
 
 static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size);
 static bool	init_dongles(t_dongle **dgls, int size);
-static bool	init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls);
+static bool	init_tbl(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls);
 
-bool	init_sim_data(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
+bool	set_table(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
 {
 	if (!init_dongles(dgls, args->number_of_coders))
 		return (false);
 	if (!init_coders(cdrs, *dgls, tbl, args->number_of_coders))
 		return (false);
-	init_table(tbl, args, *cdrs, *dgls);
+	init_tbl(tbl, args, *cdrs, *dgls);
 	return (true);
 }
 
@@ -74,7 +74,7 @@ static bool	init_dongles(t_dongle **dgls, int size)
 	return (true);
 }
 
-static bool	init_table(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls)
+static bool	init_tbl(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls)
 {
 	if (!tbl || !args || !cdrs || !dgls)
 		return (false);

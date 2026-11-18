@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:32:56 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/16 22:00:42 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:38:08 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ int	print_log_safe(char *act, t_table *tbl, int id)
 	time_st = tbl->start_time;
 	res = 0;
 	pthread_mutex_lock(&tbl->mtx_log);
-	// block print()
 	if (check_flag_stop_safe(tbl))
 	{
 		pthread_mutex_unlock(&tbl->mtx_log);
