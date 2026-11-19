@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/19 02:09:26 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/19 22:06:28 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ bool	parse_store_args(int argc, char **argv, t_args *args)
 	if (argc != 9)
 		return (false);
 	i = NUM_CODERS;
-	while (i <= DOGLE_COOLDOWN)
+	while (i <= DONGLE_COOLDOWN)
 	{
 		status = true;
 		num = check_convert_num(argv[i], &status);

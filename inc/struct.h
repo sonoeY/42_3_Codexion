@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 05:14:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/19 02:09:10 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/19 22:39:15 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,8 @@ typedef struct s_coder
 
 typedef struct s_request
 {
-	// t_coder	*coder;
-	// int		rank;
-	// t_coder		*coder;
-	// long long	deadline;
+	t_coder		*coder;
+	long long	deadline;
 }			t_request;
 
 typedef struct s_heap
