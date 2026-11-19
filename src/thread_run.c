@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/18 23:36:18 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/20 01:03:16 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ static bool	check_counts_safe(t_table *table)
 {
 	int		required;
 	int		i;
-	// t_coder	*coder;
 
 	required = table->args->number_of_compiles_required;
 	i = 0;
