@@ -30,6 +30,7 @@ clean:
 
 fclean: clean
 	rm -rf $(NAME)
+	
 # debug: CFAGS += -g -O0 -fsanitize=address
 # debug: all
 

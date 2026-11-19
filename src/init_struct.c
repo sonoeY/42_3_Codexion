@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 01:40:59 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/20 04:59:52 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size);
 static bool	init_dongles(t_dongle **dgls, int size);
+static void	init_heap(t_dongle *dgl);
 static bool	init_tbl(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls);
 
 bool	set_table(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
@@ -24,6 +25,35 @@ bool	set_table(t_table *tbl, t_args *args, t_coder **cdrs, t_dongle **dgls)
 		return (false);
 	init_tbl(tbl, args, *cdrs, *dgls);
 	return (true);
+}
+
+static bool	init_dongles(t_dongle **dgls, int size)
+{
+	int	i;
+
+	*dgls = malloc(sizeof(t_dongle) * size);
+	if (!*dgls)
+		return (false);
+	i = 0;
+	while (i < size)
+	{
+		(*dgls)[i].id = i + 1;
+		(*dgls)[i].is_used = false;
+		(*dgls)[i].ready_at = 0;
+		init_heap(&(*dgls)[i]);
+		i++;
+	}
+	return (true);
+}
+
+static void	init_heap(t_dongle *dgl)
+{
+	dgl->heap.queue[0].coder = NULL;
+	dgl->heap.queue[1].coder = NULL;
+	dgl->heap.queue[0].deadline = 0;
+	dgl->heap.queue[1].deadline = 0;
+	dgl->heap.size = 0;
+	return ;
 }
 
 static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
@@ -50,25 +80,6 @@ static bool	init_coders(t_coder **cdrs, t_dongle *dgls, t_table *tbl, int size)
 		(*cdrs)[i].last_compile_start = 0;
 		(*cdrs)[i].compile_count = 0;
 		(*cdrs)[i].table = tbl;
-		i++;
-	}
-	return (true);
-}
-
-static bool	init_dongles(t_dongle **dgls, int size)
-{
-	int	i;
-
-	*dgls = malloc(sizeof(t_dongle) * size);
-	if (!*dgls)
-		return (false);
-	i = 0;
-	while (i < size)
-	{
-		(*dgls)[i].id = i + 1;
-		(*dgls)[i].is_used = false;
-		(*dgls)[i].ready_at = 0;
-		(*dgls)[i].heap.size = 0;
 		i++;
 	}
 	return (true);

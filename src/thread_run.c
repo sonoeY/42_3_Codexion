@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 01:03:16 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/20 05:20:02 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,4 +109,26 @@ static bool	check_burnout_safe(t_table *table)
 	}
 	pthread_mutex_unlock(&table->mtx_count);
 	return (false);
+}
+
+// solo routine
+void	*solo_routine(void *arg)
+{
+	t_coder		*coder;
+
+	coder = (t_coder *)arg;
+	if (check_flag_stop_safe(coder->table))
+		return (NULL);
+	pthread_mutex_lock(&coder->dgl_right->mtx_dgl);
+	coder->dgl_right->is_used = true;
+	pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
+	if (print_log_safe(GET_DONGLE, coder->table, coder->id) == SUCCESS)
+	{
+		while (!check_flag_stop_safe(coder->table))
+			usleep(1000);
+	}
+	pthread_mutex_lock(&coder->dgl_right->mtx_dgl);
+	coder->dgl_right->is_used = false;
+	pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
+	return (NULL);
 }
