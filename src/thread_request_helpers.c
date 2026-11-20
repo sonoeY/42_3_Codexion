@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 00:50:06 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 02:10:22 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/20 20:52:05 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ bool	push_request_safe(t_dongle *dongle, t_request request, bool is_edf)
 	{
 		parent_i = (dongle->heap.size - 1) / 2;
 		parent = dongle->heap.queue[parent_i];
-		if (parent.deadline < request.deadline) // if deadline same -> which request should I put in the head
+		if (parent.deadline > request.deadline) // if deadline same -> which request should I put in the head
 		{
 			dongle->heap.queue[parent_i] = request;
 			dongle->heap.queue[dongle->heap.size] = parent;
