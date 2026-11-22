@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/19 02:06:31 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:15:34 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	main(int argc, char **argv)
 		return (free_escape(coders, dgls, THREAD_ERROR, EXIT_FAILURE));
 	}
 	destroy_mtxs(&table, dgls, initialized_mtx);
-	return (free_escape(coders, dgls, "success\n", EXIT_SUCCESS));
+	return (free_escape(coders, dgls, NULL, EXIT_SUCCESS));
 }
 
 static int	escape(char *error, int status)
@@ -56,7 +56,9 @@ static int	free_escape(t_coder *cdrs, t_dongle *dgls, char *error, int status)
 		free(cdrs);
 	if (dgls)
 		free(dgls);
-	return (escape(error, status));
+	if (error)
+		return (escape(error, status));
+	return (status);
 }
 
 // int main(int argc, char **argv)

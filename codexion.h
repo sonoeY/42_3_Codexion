@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 01:49:32 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:20:26 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ typedef struct s_table
 	t_args			*args;
 	t_coder			*coders;
 	t_dongle		*dongles;
-	long long		start_time;
+	long long		start_ms;
 	bool			is_stop;
 	pthread_mutex_t	mtx_stop;
 	pthread_mutex_t	mtx_count;

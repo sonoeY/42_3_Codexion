@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 00:50:06 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 20:52:05 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:38:24 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,6 @@ void	clear_queue_safe(t_dongle *dongle)
 bool	push_request_safe(t_dongle *dongle, t_request request, bool is_edf)
 {
 	t_request	parent;
-	int			parent_i;
 
 	pthread_mutex_lock(&dongle->mtx_dgl);
 	if (dongle->heap.size >= 2)
@@ -59,18 +58,13 @@ bool	push_request_safe(t_dongle *dongle, t_request request, bool is_edf)
 		pthread_mutex_unlock(&dongle->mtx_dgl);
 		return (false);
 	}
-	if (dongle->heap.size == 1 && is_edf)
+	dongle->heap.queue[dongle->heap.size] = request;
+	parent = dongle->heap.queue[(dongle->heap.size - 1) / 2];
+	if (dongle->heap.size == 1 && is_edf && parent.deadline > request.deadline)
 	{
-		parent_i = (dongle->heap.size - 1) / 2;
-		parent = dongle->heap.queue[parent_i];
-		if (parent.deadline > request.deadline) // if deadline same -> which request should I put in the head
-		{
-			dongle->heap.queue[parent_i] = request;
-			dongle->heap.queue[dongle->heap.size] = parent;
-		}
+		dongle->heap.queue[(dongle->heap.size - 1) / 2] = request;
+		dongle->heap.queue[dongle->heap.size] = parent;
 	}
-	else
-		dongle->heap.queue[dongle->heap.size] = request;
 	dongle->heap.size++;
 	if (dongle->heap.size == 2 && is_dup_req(dongle->heap))
 	{

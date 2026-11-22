@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:38:01 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/15 16:25:49 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:34:37 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,8 @@ long long	get_time_ms(void)
 {
 	struct timeval	time;
 	long long		curr;
-	int				ret;
 
-	ret = gettimeofday(&time, NULL);
-	if (ret < 0)
-	{
-		//status = false;
-		return (ERROR);
-	}
+	gettimeofday(&time, NULL);
 	curr = (time.tv_sec * (long long)1000) + (time.tv_usec / (long long)1000);
 	return (curr);
 }

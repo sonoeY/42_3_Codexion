@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 21:04:55 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 06:30:03 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:20:59 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ void	*coder_routine(void *arg)
 	t_coder		*coder;
 
 	coder = (t_coder *)arg;
+	if (coder->id % 2 == 0)
+		usleep(1000);
 	while (!check_flag_stop_safe(coder->table))
 	{
 		if (!enqueue_request(coder) || !get_dgls_safe(coder))
@@ -84,13 +86,13 @@ static void	lock_dgls_ascending(t_dongle *left, t_dongle *right)
 
 static bool	is_dgl_available(t_dongle *dgl_l, t_dongle *dgl_r, t_coder *coder)
 {
-	long long	time_st;
+	long long	start_ms;
 
-	time_st = coder->table->start_time;
+	start_ms = coder->table->start_ms;
 	if (dgl_l->is_used || dgl_r->is_used)
 		return (false);
-	if (get_diff_ms(time_st) < dgl_l->ready_at
-		|| get_diff_ms(time_st) < dgl_r->ready_at)
+	if (get_diff_ms(start_ms) < dgl_l->ready_at
+		|| get_diff_ms(start_ms) < dgl_r->ready_at)
 		return (false);
 	if (dgl_l->heap.queue[0].coder != coder
 		|| dgl_r->heap.queue[0].coder != coder)
@@ -102,10 +104,8 @@ static void	release_dgls_safe(t_coder *coder)
 {
 	long long	ready_at;
 
-	ready_at = get_diff_ms(coder->table->start_time)
+	ready_at = get_diff_ms(coder->table->start_ms)
 		+ (long long)coder->table->args->dongle_cooldown;
-	// pthread_mutex_lock(&coder->dgl_left->mtx_dgl);
-	// pthread_mutex_lock(&coder->dgl_right->mtx_dgl);
 	lock_dgls_ascending(coder->dgl_left, coder->dgl_right);
 	coder->dgl_left->ready_at = ready_at;
 	coder->dgl_right->ready_at = ready_at;

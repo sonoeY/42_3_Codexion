@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 04:59:52 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:20:26 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ static bool	init_tbl(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls)
 	tbl->args = args;
 	tbl->coders = cdrs;
 	tbl->dongles = dgls;
-	tbl->start_time = get_time_ms();
+	tbl->start_ms = get_time_ms();
 	tbl->is_stop = false;
 	return (true);
 }

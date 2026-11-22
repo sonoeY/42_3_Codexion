@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 21:04:55 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/19 02:03:59 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:20:26 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static bool	try_acquire(t_coder *coder)
 
 	left = coder->dgl_left;
 	right = coder->dgl_right;
-	now = get_diff_ms(coder->table->start_time);
+	now = get_diff_ms(coder->table->start_ms);
 	if (left->is_used || right->is_used
 		|| now < left->ready_at || now < right->ready_at
 		|| left->heap.queue[0].coder != coder
@@ -90,7 +90,7 @@ bool	acquire_dongles(t_coder *coder)
 // 	long long	ready_at;
 
 // 	lock_pair(coder);
-// 	ready_at = get_diff_ms(coder->table->start_time)
+// 	ready_at = get_diff_ms(coder->table->start_ms)
 // 		+ coder->table->args->dongle_cooldown;
 // 	coder->dgl_left->ready_at = ready_at;
 // 	coder->dgl_right->ready_at = ready_at;

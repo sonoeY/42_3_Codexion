@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/20 05:20:02 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:44:28 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,23 +86,22 @@ static bool	check_counts_safe(t_table *table)
 static bool	check_burnout_safe(t_table *table)
 {
 	t_coder		*cdr;
-	long long	time_st;
+	long long	start_ms;
 	int			deadline;
 	int			i;
 
 	cdr = table->coders;
-	time_st = table->start_time;
+	start_ms = table->start_ms;
 	deadline = table->args->time_to_burnout;
 	i = 0;
 	pthread_mutex_lock(&table->mtx_count);
 	while (i < table->args->number_of_coders)
 	{
-		if (get_diff_ms(time_st) - (cdr[i].last_compile_start) >= deadline)
+		if (get_diff_ms(start_ms) - (cdr[i].last_compile_start) >= deadline)
 		{
 			pthread_mutex_unlock(&table->mtx_count);
-			print_log_safe(BURNOUT, table, table->coders[i].id);
-			// if (print_log_safe(BURNOUT, table, table->coders[i].id) != 0)
-			// 	return (false);
+			if (print_log_safe(BURNOUT, table, table->coders[i].id) != SUCCESS)
+				return (false);
 			return (true);
 		}
 		i++;
