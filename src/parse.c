@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/19 22:06:28 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/23 21:32:04 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ bool	parse_store_args(int argc, char **argv, t_args *args)
 	{
 		status = true;
 		num = check_convert_num(argv[i], &status);
-		if (!status)
+		if (!status || (i == NUM_CODERS && num < 1))
 			return (false);
 		store_num_args(i, num, args);
 		i++;
@@ -48,21 +48,20 @@ static void	store_num_args(size_t i, int value, t_args *args)
 	if (i == NUM_CODERS)
 		args->number_of_coders = value;
 	if (i == TIME_BURNOUT)
-		args->time_to_burnout = value;
+		args->time_to_burnout = (long long)value;
 	if (i == TIME_COMPILE)
-		args->time_to_compile = value;
+		args->time_to_compile = (long long)value;
 	if (i == TIME_DEBUG)
-		args->time_to_debug = value;
+		args->time_to_debug = (long long)value;
 	if (i == TIME_REFACTOR)
-		args->time_to_refactor = value;
+		args->time_to_refactor = (long long)value;
 	if (i == REQUIRED_COMPILES)
 		args->number_of_compiles_required = value;
 	if (i == DONGLE_COOLDOWN)
-		args->dongle_cooldown = value;
+		args->dongle_cooldown = (long long)value;
 	return ;
 }
 
-// (return) positive -> converted integer | 0 or negative -> 0
 static int	check_convert_num(const char *str, bool *status)
 {
 	int	num;

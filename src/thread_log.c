@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:32:56 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/22 22:44:49 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/23 20:34:39 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,29 +46,28 @@ bool	run_refactor(char *act, t_table *tbl, int id)
 
 int	print_log_safe(char *act, t_table *tbl, int id)
 {
-	int			res;
+	long long	start_ms;
+	int			ret;
 
-	res = 0;
+	start_ms = tbl->start_ms;
+	ret = 0;
 	pthread_mutex_lock(&tbl->mtx_log);
 	if (check_flag_stop_safe(tbl))
-	{
-		pthread_mutex_unlock(&tbl->mtx_log);
-		return (ERROR);
-	}
-	if (strcmp(act, GET_DONGLE) == 0)
-		res = printf("%lld %d has taken a dongle\n", get_diff_ms(tbl->start_ms), id);
+		ret = ERROR;
+	else if (strcmp(act, GET_DONGLE) == 0)
+		ret = printf("%lld %d has taken a dongle\n", get_diff_ms(start_ms), id);
 	else if (strcmp(act, COMPILE) == 0)
-		res = printf("%lld %d is compiling\n", get_diff_ms(tbl->start_ms), id);
+		ret = printf("%lld %d is compiling\n", get_diff_ms(start_ms), id);
 	else if (strcmp(act, DEBUG) == 0)
-		res = printf("%lld %d is debugging\n", get_diff_ms(tbl->start_ms), id);
+		ret = printf("%lld %d is debugging\n", get_diff_ms(start_ms), id);
 	else if (strcmp(act, REFACTOR) == 0)
-		res = printf("%lld %d is refactoring\n", get_diff_ms(tbl->start_ms), id);
+		ret = printf("%lld %d is refactoring\n", get_diff_ms(start_ms), id);
 	else if (strcmp(act, BURNOUT) == 0)
-		res = printf("%lld %d burned out\n", get_diff_ms(tbl->start_ms), id);
+		ret = printf("%lld %d burned out\n", get_diff_ms(start_ms), id);
 	else
-		res = ERROR;
+		ret = ERROR;
 	pthread_mutex_unlock(&tbl->mtx_log);
-	if (res < 0)
+	if (ret < 0)
 		return (ERROR);
 	return (SUCCESS);
 }

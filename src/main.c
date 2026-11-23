@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:25 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/22 22:15:34 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/23 22:39:35 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,24 +60,3 @@ static int	free_escape(t_coder *cdrs, t_dongle *dgls, char *error, int status)
 		return (escape(error, status));
 	return (status);
 }
-
-// int main(int argc, char **argv)
-// {
-// 	t_args args;
-// 	pthread_t *threads;
-// 	t_coder *coders;
-
-// 	coders = NULL;
-// 	if (!parse_store_args(argc, argv, &args))
-// 		return(escape(PARSE_ERROR, EXIT_FAILURE));
-// 	threads = alloc_thd_ids(threads, args.number_of_coders);
-// 	if (!threads)
-// 		return (EXIT_FAILURE);
-// 	if (!init_coders(&coders, args.number_of_coders, threads))
-// 		return (free_all_exit(threads, coders, EXIT_SUCCESS));
-// 	if (!thread_routine(&threads, &coders, &args))
-// 		return (free_all_exit(threads, coders, EXIT_FAILURE));
-// 	if (!thread_join(&threads, &args))
-// 		return (free_all_exit(threads, coders, EXIT_FAILURE));
-// 	return (free_all_exit(threads, coders, EXIT_SUCCESS));
-// }

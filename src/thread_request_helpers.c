@@ -6,13 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 00:50:06 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/22 22:38:24 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/23 22:37:12 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static bool	is_dup_req(t_heap heap);
+static bool	is_swap_need(t_request parent, t_request request);
 
 //  enqueue, clear
 bool	enqueue_request(t_coder *coder)
@@ -24,7 +24,7 @@ bool	enqueue_request(t_coder *coder)
 	if (check_flag_stop_safe(coder->table))
 		return (false);
 	is_edf = false;
-	burnout = (long long)coder->table->args->time_to_burnout;
+	burnout = coder->table->args->time_to_burnout;
 	if (strcmp(coder->table->args->scheduler, "edf") == 0)
 		is_edf = true;
 	request.coder = coder;
@@ -60,13 +60,14 @@ bool	push_request_safe(t_dongle *dongle, t_request request, bool is_edf)
 	}
 	dongle->heap.queue[dongle->heap.size] = request;
 	parent = dongle->heap.queue[(dongle->heap.size - 1) / 2];
-	if (dongle->heap.size == 1 && is_edf && parent.deadline > request.deadline)
+	if (dongle->heap.size == 1 && is_edf && is_swap_need(parent, request))
 	{
 		dongle->heap.queue[(dongle->heap.size - 1) / 2] = request;
 		dongle->heap.queue[dongle->heap.size] = parent;
 	}
 	dongle->heap.size++;
-	if (dongle->heap.size == 2 && is_dup_req(dongle->heap))
+	if (dongle->heap.size == 2
+		&& dongle->heap.queue[0].coder == dongle->heap.queue[1].coder)
 	{
 		pthread_mutex_unlock(&dongle->mtx_dgl);
 		return (false);
@@ -75,11 +76,15 @@ bool	push_request_safe(t_dongle *dongle, t_request request, bool is_edf)
 	return (true);
 }
 
-static bool	is_dup_req(t_heap heap)
+static bool	is_swap_need(t_request parent, t_request request)
 {
-	if (heap.queue[0].coder == heap.queue[1].coder)
+	if (parent.deadline > request.deadline)
 		return (true);
-	return (false);
+	else if (parent.deadline == request.deadline
+		&& parent.coder->id > request.coder->id)
+		return (true);
+	else
+		return (false);
 }
 
 void	remove_request(t_heap *heap, t_coder *coder)

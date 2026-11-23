@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/22 22:20:26 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/23 21:10:33 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,12 @@ typedef enum e_args_i
 typedef struct s_args
 {
 	int			number_of_coders;
-	int			time_to_burnout;
-	int			time_to_compile;
-	int			time_to_debug;
-	int			time_to_refactor;
+	long long	time_to_burnout;
+	long long	time_to_compile;
+	long long	time_to_debug;
+	long long	time_to_refactor;
 	int			number_of_compiles_required;
-	int			dongle_cooldown;
+	long long	dongle_cooldown;
 	char		*scheduler;
 }				t_args;
 
@@ -144,7 +144,7 @@ int			print_log_safe(char *act, t_table *tbl, int id);
 
 // utils.c
 bool		ft_isdigit(int c);
-long long	get_time_ms(void);
+long long	get_curr_ms(void);
 long long	get_diff_ms(long long init_time);
 bool		check_flag_stop_safe(t_table *tbl);
 

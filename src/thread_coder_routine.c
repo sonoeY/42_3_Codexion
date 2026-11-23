@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 21:04:55 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/22 22:20:59 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/23 21:37:04 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ static void	release_dgls_safe(t_coder *coder)
 	long long	ready_at;
 
 	ready_at = get_diff_ms(coder->table->start_ms)
-		+ (long long)coder->table->args->dongle_cooldown;
+		+ coder->table->args->dongle_cooldown;
 	lock_dgls_ascending(coder->dgl_left, coder->dgl_right);
 	coder->dgl_left->ready_at = ready_at;
 	coder->dgl_right->ready_at = ready_at;
