@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 00:50:06 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/23 22:37:12 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/24 00:31:43 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,10 @@ void	remove_request(t_heap *heap, t_coder *coder)
 {
 	heap->size--;
 	if (heap->size == 1 && heap->queue[0].coder == coder)
+	{
 		heap->queue[0].coder = heap->queue[1].coder;
+		heap->queue[0].deadline = heap->queue[1].deadline;
+	}
 	heap->queue[heap->size].coder = NULL;
 	heap->queue[heap->size].deadline = 0;
 }

@@ -6,11 +6,13 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:32:56 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/23 20:34:39 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/26 12:48:43 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static bool	interval_per_1000ms(t_table *tbl, long long duration);
 
 bool	run_compile(t_coder *coder, char *act, t_table *tbl, int id)
 {
@@ -21,7 +23,8 @@ bool	run_compile(t_coder *coder, char *act, t_table *tbl, int id)
 	pthread_mutex_unlock(&coder->table->mtx_count);
 	if (print_log_safe(act, tbl, id) != SUCCESS)
 		return (false);
-	usleep(tbl->args->time_to_compile * 1000);
+	if (!interval_per_1000ms(tbl, tbl->args->time_to_compile))
+		return (false);
 	pthread_mutex_lock(&coder->table->mtx_count);
 	coder->compile_count++;
 	pthread_mutex_unlock(&coder->table->mtx_count);
@@ -32,7 +35,8 @@ bool	run_debug(char *act, t_table *tbl, int id)
 {
 	if (print_log_safe(act, tbl, id) != SUCCESS)
 		return (false);
-	usleep(tbl->args->time_to_debug * 1000);
+	if (!interval_per_1000ms(tbl, tbl->args->time_to_debug))
+		return (false);
 	return (true);
 }
 
@@ -40,8 +44,23 @@ bool	run_refactor(char *act, t_table *tbl, int id)
 {
 	if (print_log_safe(act, tbl, id) != SUCCESS)
 		return (false);
-	usleep(tbl->args->time_to_refactor * 1000);
+	if (!interval_per_1000ms(tbl, tbl->args->time_to_refactor))
+		return (false);
 	return (true);
+}
+
+static bool	interval_per_1000ms(t_table *tbl, long long duration)
+{
+	long long	start;
+
+	start = get_diff_ms(tbl->start_ms);
+	while (!check_flag_stop_safe(tbl))
+	{
+		if (get_diff_ms(tbl->start_ms) - start >= duration)
+			return (true);
+		usleep(1000);
+	}
+	return (false);
 }
 
 int	print_log_safe(char *act, t_table *tbl, int id)

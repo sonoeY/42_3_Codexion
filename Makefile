@@ -12,8 +12,6 @@ SRCS = src/main.c \
 OBJS = $(SRCS:.c=.o)
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread
-# CC = gcc
-# CFLAGS = -g -O0 -pthread
 
 .PHONY: all clean fclean
 
@@ -30,8 +28,5 @@ clean:
 
 fclean: clean
 	rm -rf $(NAME)
-	
-# debug: CFAGS += -g -O0 -fsanitize=address
-# debug: all
 
 re: fclean all

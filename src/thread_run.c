@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/22 22:44:28 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/24 00:37:00 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ static bool	check_burnout_safe(t_table *table)
 {
 	t_coder		*cdr;
 	long long	start_ms;
-	int			deadline;
+	long long	deadline;
 	int			i;
 
 	cdr = table->coders;
