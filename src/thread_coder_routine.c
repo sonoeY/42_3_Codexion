@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 21:04:55 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/24 00:44:54 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/27 21:15:00 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	*coder_routine(void *arg)
 	{
 		if (!enqueue_request(coder) || !get_dgls_safe(coder))
 		{
-			clear_queue_safe(coder->dgl_left);
-			clear_queue_safe(coder->dgl_right);
+			clear_queue_safe(coder->dgl_left, coder);
+			clear_queue_safe(coder->dgl_right, coder);
 			return (NULL);
 		}
 		if (print_log_safe(GET_DONGLE, coder->table, coder->id) != SUCCESS

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 00:50:06 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/24 00:31:43 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/27 21:41:42 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,22 @@ bool	enqueue_request(t_coder *coder)
 	return (true);
 }
 
-void	clear_queue_safe(t_dongle *dongle)
+void	clear_queue_safe(t_dongle *dongle, t_coder *coder)
 {
+	int	i;
+
+	i = 1;
 	pthread_mutex_lock(&dongle->mtx_dgl);
 	while (0 < dongle->heap.size)
 	{
-		dongle->heap.size--;
-		dongle->heap.queue[dongle->heap.size].coder = NULL;
-		dongle->heap.queue[dongle->heap.size].deadline = 0;
+		if (dongle->heap.queue[dongle->heap.size - i].coder == coder)
+		{
+			dongle->heap.queue[dongle->heap.size - i].coder = NULL;
+			dongle->heap.queue[dongle->heap.size - i].deadline = 0;
+			dongle->heap.size -= i;
+			break ;
+		}
+		i++;
 	}
 	pthread_mutex_unlock(&dongle->mtx_dgl);
 }

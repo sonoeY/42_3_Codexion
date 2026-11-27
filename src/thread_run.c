@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/24 00:37:00 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/27 22:24:02 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,10 @@ bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 {
 	void		*(*routine)(void *);
 	pthread_t	monitor_thread;
+	bool		error;
 	int			i;
 
+	error = 0;
 	i = 0;
 	if (pthread_create(&monitor_thread, NULL, monitor_routine, tbl) != 0)
 		return (false);
@@ -32,7 +34,10 @@ bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 	while (i < args->number_of_coders)
 	{
 		if (pthread_create(&(*cdrs)[i].thread, NULL, routine, &(*cdrs)[i]) != 0)
+		{
+			error = true;
 			break ;
+		}
 		i++;
 	}
 	while (i - 1 >= 0)
@@ -41,6 +46,8 @@ bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 		i--;
 	}
 	pthread_join(monitor_thread, NULL);
+	if (error)
+		return (false);
 	return (true);
 }
 

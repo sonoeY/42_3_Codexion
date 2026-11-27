@@ -10,6 +10,27 @@ Each coder runs as an independent thread and shares dongles (resources) with nei
 
 Each coder repeatedly acquires two dongles, compiles, releases the dongles, debugs, and refactors.
 
+### Table layout (n = 3)
+
+```text
+                          🔵 Coder 1
+                        /            \
+                    　/             　　 \
+               🟠 Dongle 3          🟠 Dongle 1
+                  /                        \
+                 /       .---------.        \
+                |      /             \       |
+           🔵 Coder 3 |     TABLE     | 🔵 Coder 2
+                |      \             /       |
+                 \       '---------'        /
+                  \                        /
+                    \                    /
+                      \                /
+                         🟠 Dongle 2
+```
+
+Coders and dongles alternate around the table. Each coder shares a dongle with each neighboring coder and needs both adjacent dongles to compile.
+
 The simulation ends when either:
 
 - All coders have completed the required number of compilations.
@@ -76,13 +97,13 @@ Additionally, requests from even-numbered coders are intentionally delayed to re
 
 ### Cooldown handling
 
-Each dongle stores its next available time in `available_at`.
+Each dongle stores its next available time in `ready_at`.
 
 ```
-available_at = release_time + dongle_cooldown
+ready_at = release_time + dongle_cooldown
 ```
 
-A dongle cannot be acquired again until the current time reaches `available_at`.
+A dongle cannot be acquired again until the current time reaches `ready_at`.
 
 ### Precise burnout detection
 
@@ -92,7 +113,7 @@ A dedicated monitor thread checks the time elapsed since each coder's last compi
 elapsed_time = current_time - last_compile_start
 ```
 
-When the elapsed time reaches or exceeds `time_to_burnout`, the monitor updates the stop flag and prints a burnout message.
+When the elapsed time reaches or exceeds `time_to_burnout`, the monitor prints a burnout message and updates the stop flag.
 
 The burnout message must be printed within 10 ms of the actual burnout time, as required by the project.
 

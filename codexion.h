@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/23 21:10:33 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/27 22:22:14 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,7 +132,7 @@ void		*coder_routine(void *arg);
 
 // thread_coder_request.c
 bool		enqueue_request(t_coder *coder);
-void		clear_queue_safe(t_dongle *dongle);
+void		clear_queue_safe(t_dongle *dongle, t_coder *coder);
 bool		push_request_safe(t_dongle *dongle, t_request request, bool is_edf);
 void		remove_request(t_heap *heap, t_coder *coder);
 
