@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:20:49 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/23 20:26:01 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:43:14 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ static bool	init_tbl(t_table *tbl, t_args *args, t_coder *cdrs, t_dongle *dgls)
 {
 	if (!tbl || !args || !cdrs || !dgls)
 		return (false);
+	tbl->state = WAITING;
 	tbl->args = args;
 	tbl->coders = cdrs;
 	tbl->dongles = dgls;

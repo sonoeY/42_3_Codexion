@@ -133,14 +133,13 @@ The implementation uses `pthread_mutex_t` to synchronize access to shared resour
 
 | Mutex | Protected resource |
 |---|---|
-| `mtx_stop` | Simulation stop flag |
-| `mtx_count` | Compilation counts and last compilation start time updates |
+| `mtx_stop` | Simulation stop flag, Compilation counts and last compilation start time updates |
 | `mtx_log` | Log output |
 | `mtx_dgl` | Shared dongle state |
 
 ### Shared resource management & race condition prevention
 
-Shared data is protected by using the same mutex for read and write operations.
+Shared mutable data is generally protected by mutexes. The start state is set under `mtx_stop`; after a thread observes that the state is no longer `WAITING`, the state is not changed again.
 
 For example, the process of checking dongle availability and updating its ownership is protected by mutexes within a single critical section.
 
@@ -153,8 +152,9 @@ Coder and monitor threads communicate through shared variables.
 | Shared data | Mutex | Purpose |
 |---|---|---|
 | `is_stop` | `mtx_stop` | Shares the simulation's termination status |
-| `compile_count` | `mtx_count` | Shares each coder's compilation count |
-| `last_compile_start` | `mtx_count` | Shares the compilation start time required for burnout detection |
+| `compile_count` | `mtx_stop` | Shares each coder's compilation count |
+| `last_compile_start` | `mtx_stop` | Shares the compilation start time required for burnout detection |
+| `state` | `mtx_stop` during publication and waiting | Coordinates the start or cancellation of the simulation |
 
 For example, the monitor updates `is_stop`, while coders read it to determine whether they should terminate.
 

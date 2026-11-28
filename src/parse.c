@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 08:39:58 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/23 21:32:04 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/29 03:16:53 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static bool	is_digit_only(const char *nptr)
 		return (false);
 	while (nptr[i])
 	{
-		if (!ft_isdigit(nptr[i]))
+		if (!(nptr[i] >= '0' && nptr[i] <= '9'))
 			return (false);
 		i++;
 	}

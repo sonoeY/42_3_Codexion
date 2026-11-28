@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/27 22:22:14 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/29 03:15:36 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 # define THREAD_ERROR "Error: failed when running multi threads\n"
 # define ERROR -1
 # define SUCCESS 0
-# define TABLE_MTX_NUM 3
+# define TABLE_MTX_NUM 2
 
 # define GET_DONGLE "get dongle"
 # define COMPILE "compile"
@@ -35,6 +35,7 @@
 # define REFACTOR "refactor"
 # define BURNOUT "burn out"
 
+typedef enum e_run_state	t_run_state;
 typedef enum e_args_i		t_args_i;
 typedef struct s_args		t_args;
 typedef struct s_heap		t_heap;
@@ -42,6 +43,13 @@ typedef struct s_coder		t_coder;
 typedef struct s_dongle		t_dongle;
 typedef struct s_request	t_request;
 typedef struct s_table		t_table;
+
+typedef enum e_run_state
+{
+	WAITING = 0,
+	START,
+	ABORT
+}				t_run_state;
 
 typedef enum e_args_i
 {
@@ -101,13 +109,13 @@ typedef struct s_dongle
 
 typedef struct s_table
 {
+	t_run_state		state;
 	t_args			*args;
 	t_coder			*coders;
 	t_dongle		*dongles;
 	long long		start_ms;
 	bool			is_stop;
 	pthread_mutex_t	mtx_stop;
-	pthread_mutex_t	mtx_count;
 	pthread_mutex_t	mtx_log;
 }				t_table;
 
@@ -122,18 +130,22 @@ bool		set_table(t_table *tbl, t_args *args,
 int			init_mtxs(t_table *tbl, t_dongle *dgls, int size);
 void		destroy_mtxs(t_table *tbl, t_dongle *dgls, int initialized);
 
-// thread_run.c
+// thread_routine.c
 bool		thread_routine(t_coder **cdrs, t_args *args, t_table *tbl);
+
+// thread_routine_monitor.c
 void		*monitor_routine(void *arg);
 
-// thread_coder_routine.c
+// thread_routine_solo.c
 void		*solo_routine(void *arg);
+
+// thread_routine_coder.c
 void		*coder_routine(void *arg);
 
-// thread_coder_request.c
-bool		enqueue_request(t_coder *coder);
+// thread_routine_request.c
+bool		is_queue_vacant(t_coder *coder, t_dongle *dgl);
+void		push_request(t_dongle *dongle, t_request request, bool is_edf);
 void		clear_queue_safe(t_dongle *dongle, t_coder *coder);
-bool		push_request_safe(t_dongle *dongle, t_request request, bool is_edf);
 void		remove_request(t_heap *heap, t_coder *coder);
 
 // thread_log.c
@@ -143,9 +155,10 @@ bool		run_refactor(char *act, t_table *tbl, int id);
 int			print_log_safe(char *act, t_table *tbl, int id);
 
 // utils.c
-bool		ft_isdigit(int c);
 long long	get_curr_ms(void);
 long long	get_diff_ms(long long init_time);
+bool		wait_for_start(t_table *tbl);
 bool		check_flag_stop_safe(t_table *tbl);
+void		lock_dgls_ascending(t_dongle *left, t_dongle *right);
 
 #endif
