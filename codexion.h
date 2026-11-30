@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/29 03:15:36 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:13:33 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 # include <unistd.h>
 
 # define PARSE_ERROR "Error: Invalid parameter\n"
-# define INITS_ERROR "Error: failed when initializing struct or mutex\n"
+# define INITS_ERROR "Error: failed when initializing table\n"
 # define THREAD_ERROR "Error: failed when running multi threads\n"
 # define ERROR -1
 # define SUCCESS 0
