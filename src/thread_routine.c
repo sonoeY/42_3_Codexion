@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:17:30 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/29 01:08:05 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:55:16 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static	void	update_run_status(int i, bool *thd_status, t_table *tbl);
 bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 {
 	pthread_t	monitor_thread;
-	bool		success;
+	bool		run_status;
 	int			i;
 	void		*(*routine)(void *);
 
@@ -34,14 +34,14 @@ bool	thread_routine(t_coder **cdrs, t_args *args, t_table *tbl)
 			break ;
 		i++;
 	}
-	update_run_status(i, &success, tbl);
+	update_run_status(i, &run_status, tbl);
 	while (i - 1 >= 0)
 	{
 		pthread_join((*cdrs)[i - 1].thread, NULL);
 		i--;
 	}
 	pthread_join(monitor_thread, NULL);
-	return (success);
+	return (run_status);
 }
 
 static	void	update_run_status(int i, bool *thd_status, t_table *tbl)

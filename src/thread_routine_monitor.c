@@ -6,15 +6,15 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:37:36 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/29 01:11:38 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:09:39 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static bool	check_burnout_safe(t_table *table, int *burned_id);
-static int	print_burnout_safe(t_table *tbl, int id);
-static bool	check_counts_safe(t_table *table);
+static bool	check_burnout(t_table *table, int *burned_id);
+static void	print_burnout_safe(t_table *tbl, int id);
+static bool	check_counts(t_table *table);
 
 // monitor routine
 void	*monitor_routine(void *arg)
@@ -29,7 +29,7 @@ void	*monitor_routine(void *arg)
 	while (!check_flag_stop_safe(table))
 	{
 		pthread_mutex_lock(&table->mtx_stop);
-		if (check_burnout_safe(table, &burned_id) || check_counts_safe(table))
+		if (check_burnout(table, &burned_id) || check_counts(table))
 		{
 			if (burned_id > 0)
 				print_burnout_safe(table, burned_id);
@@ -43,7 +43,7 @@ void	*monitor_routine(void *arg)
 	return (NULL);
 }
 
-static bool	check_burnout_safe(t_table *table, int *burned_id)
+static bool	check_burnout(t_table *table, int *burned_id)
 {
 	t_coder		*cdr;
 	long long	start_ms;
@@ -66,19 +66,14 @@ static bool	check_burnout_safe(t_table *table, int *burned_id)
 	return (false);
 }
 
-static int	print_burnout_safe(t_table *tbl, int id)
+static void	print_burnout_safe(t_table *tbl, int id)
 {
 	pthread_mutex_lock(&tbl->mtx_log);
-	if (printf("%lld %d burned out\n", get_diff_ms(tbl->start_ms), id) < 0)
-	{
-		pthread_mutex_unlock(&tbl->mtx_log);
-		return (ERROR);
-	}
+	printf("%lld %d burned out\n", get_diff_ms(tbl->start_ms), id);
 	pthread_mutex_unlock(&tbl->mtx_log);
-	return (SUCCESS);
 }
 
-static bool	check_counts_safe(t_table *table)
+static bool	check_counts(t_table *table)
 {
 	int	required;
 	int	i;
@@ -88,9 +83,7 @@ static bool	check_counts_safe(t_table *table)
 	while (i < table->args->number_of_coders)
 	{
 		if (table->coders[i].compile_count < required)
-		{
 			return (false);
-		}
 		i++;
 	}
 	return (true);

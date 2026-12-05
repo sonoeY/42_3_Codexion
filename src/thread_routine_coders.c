@@ -6,17 +6,18 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 21:04:55 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/29 03:08:25 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:15:40 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static bool	enqueue_request(t_coder *coder);
+static bool	enqueue_req_safe(t_coder *coder);
 static bool	get_dgls_safe(t_coder *coder);
 static bool	is_dgl_available(t_dongle *dgl_l, t_dongle *dgl_r, t_coder *coder);
 static void	release_dgls_safe(t_coder *coder);
 
+// coder routine
 void	*coder_routine(void *arg)
 {
 	t_coder		*coder;
@@ -28,7 +29,7 @@ void	*coder_routine(void *arg)
 		usleep(1000);
 	while (!check_flag_stop_safe(coder->table))
 	{
-		if (!enqueue_request(coder) || !get_dgls_safe(coder))
+		if (!enqueue_req_safe(coder) || !get_dgls_safe(coder))
 		{
 			clear_queue_safe(coder->dgl_left, coder);
 			clear_queue_safe(coder->dgl_right, coder);
@@ -46,7 +47,8 @@ void	*coder_routine(void *arg)
 	return (NULL);
 }
 
-static bool	enqueue_request(t_coder *coder)
+// enqueue coder(push request) both right and left dongle's queue
+static bool	enqueue_req_safe(t_coder *coder)
 {
 	t_request	request;
 	bool		is_edf;
@@ -61,8 +63,8 @@ static bool	enqueue_request(t_coder *coder)
 	request.coder = coder;
 	request.deadline = coder->last_compile_start + burnout;
 	lock_dgls_ascending(coder->dgl_left, coder->dgl_right);
-	if (!is_queue_vacant(coder, coder->dgl_left)
-		|| !is_queue_vacant(coder, coder->dgl_right))
+	if (!can_enqueue_request(coder, coder->dgl_left)
+		|| !can_enqueue_request(coder, coder->dgl_right))
 	{
 		pthread_mutex_unlock(&coder->dgl_left->mtx_dgl);
 		pthread_mutex_unlock(&coder->dgl_right->mtx_dgl);
@@ -99,6 +101,7 @@ static bool	get_dgls_safe(t_coder *coder)
 	return (false);
 }
 
+// check dongle is under available condition
 static bool	is_dgl_available(t_dongle *dgl_l, t_dongle *dgl_r, t_coder *coder)
 {
 	long long	start_ms;

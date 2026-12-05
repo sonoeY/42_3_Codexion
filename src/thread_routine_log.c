@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 17:32:56 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/29 00:05:59 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:36:02 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ bool	run_refactor(char *act, t_table *tbl, int id)
 	return (true);
 }
 
+// help coder sleep & wake frequently while routine actions
 static bool	interval_per_1000ms(t_table *tbl, long long duration)
 {
 	long long	start;
@@ -71,6 +72,7 @@ static bool	interval_per_1000ms(t_table *tbl, long long duration)
 	return (false);
 }
 
+// print function with pthread_mtx_lock & unlock
 int	print_log_safe(char *act, t_table *tbl, int id)
 {
 	long long	start_ms;

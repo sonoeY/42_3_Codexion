@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 00:50:06 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/11/29 03:09:00 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:52:14 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 static bool	is_swap_need(t_request parent, t_request request);
 
-bool	is_queue_vacant(t_coder *coder, t_dongle *dgl)
+// check that coder can euqueue
+bool	can_enqueue_request(t_coder *coder, t_dongle *dgl)
 {
 	if (dgl->heap.size >= 2)
 		return (false);
@@ -38,6 +39,7 @@ void	push_request(t_dongle *dongle, t_request request, bool is_edf)
 	dongle->heap.size++;
 }
 
+// check is request needed to swap
 static bool	is_swap_need(t_request parent, t_request request)
 {
 	if (parent.deadline > request.deadline)
@@ -49,6 +51,7 @@ static bool	is_swap_need(t_request parent, t_request request)
 		return (false);
 }
 
+// remove coder from queue
 void	clear_queue_safe(t_dongle *dongle, t_coder *coder)
 {
 	int	i;
@@ -75,6 +78,7 @@ void	clear_queue_safe(t_dongle *dongle, t_coder *coder)
 	pthread_mutex_unlock(&dongle->mtx_dgl);
 }
 
+// update head coder in queue
 void	remove_request(t_heap *heap, t_coder *coder)
 {
 	heap->size--;
