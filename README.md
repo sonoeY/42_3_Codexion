@@ -72,12 +72,12 @@ All eight arguments are mandatory. All time values are expressed in milliseconds
 
 The implementation addresses the four necessary conditions for deadlock, known as Coffman's conditions.
 
-| Condition | Approach |
-|---|---|
-| Mutual Exclusion | A dongle cannot be used by multiple coders simultaneously. |
-| Hold and Wait | A coder acquires ownership of both dongles only when both are available. |
-| No Preemption | A dongle in use cannot be forcibly taken by another coder. |
-| Circular Wait | Dongle mutexes are acquired in ascending order of dongle IDs. |
+| Condition | Definition | Status | Approach |
+|---|---|---|---|
+| Mutual Exclusion | A resource can be used by only one thread at a time. | Retained | A dongle cannot be used by multiple coders simultaneously. |
+| Hold and Wait | A thread holds one or more resources while waiting to acquire additional resources. | Prevented | A coder acquires ownership of both dongles only when both are available. |
+| No Preemption | A resource held by a thread cannot be forcibly taken; it must be released by the thread holding it. | Retained | A dongle in use cannot be forcibly taken by another coder. |
+| Circular Wait | A set of threads forms a cycle in which each thread waits for a resource held by the next thread. | Prevented | Dongle mutexes are acquired in ascending order of dongle IDs. |
 
 Deadlock prevention is achieved by avoiding hold and wait for dongle ownership and circular wait during dongle mutex acquisition.
 

@@ -6,7 +6,7 @@
 /*   By: soyamagu <soyamagu@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 21:02:42 by soyamagu          #+#    #+#             */
-/*   Updated: 2026/12/05 19:51:22 by soyamagu         ###   ########.fr       */
+/*   Updated: 2026/12/06 04:51:40 by soyamagu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,13 @@
 # define INITS_ERROR "Error: failed when initializing table\n"
 # define THREAD_ERROR "Error: failed when running multi threads\n"
 
-# define ERROR -1
-# define SUCCESS 0
+// printing log status
+# define SUCCESS 1
+
+// number for immutable mutexes
 # define TABLE_MTX_NUM 2
+
+# define ERROR -1
 
 // Actions list (thread_routine, monitor_routine)
 # define GET_DONGLE "get dongle"
@@ -49,15 +53,15 @@ typedef struct s_request	t_request;
 typedef struct s_table		t_table;
 
 // enum for thread generating status
-typedef enum e_run_state
+enum e_run_state
 {
 	WAITING = 0,
 	START,
 	ABORT
-}				t_run_state;
+};
 
 // enum for argv
-typedef enum e_args_i
+enum e_args_i
 {
 	NUM_CODERS = 1,
 	TIME_BURNOUT,
@@ -67,10 +71,10 @@ typedef enum e_args_i
 	REQUIRED_COMPILES,
 	DONGLE_COOLDOWN,
 	SCHEDULER
-}				t_args_i;
+};
 
 // struct for argv
-typedef struct s_args
+struct s_args
 {
 	int			number_of_coders;
 	long long	time_to_burnout;
@@ -80,10 +84,10 @@ typedef struct s_args
 	int			number_of_compiles_required;
 	long long	dongle_cooldown;
 	char		*scheduler;
-}				t_args;
+};
 
 // struct for coder info
-typedef struct s_coder
+struct s_coder
 {
 	int			id;
 	pthread_t	thread;
@@ -92,34 +96,34 @@ typedef struct s_coder
 	long long	last_compile_start;
 	int			compile_count;
 	t_table		*table;
-}				t_coder;
+};
 
 // struct for request (dongle>heap>request)
-typedef struct s_request
+struct s_request
 {
 	t_coder		*coder;
 	long long	deadline;
-}			t_request;
+};
 
 // struct for heap (dongle>heap)
-typedef struct s_heap
+struct s_heap
 {
 	t_request	queue[2];
 	int			size;
-}			t_heap;
+};
 
 // struct for dongle info
-typedef struct s_dongle
+struct s_dongle
 {
 	int				id;
 	bool			is_used;
 	long long		ready_at;
 	t_heap			heap;
 	pthread_mutex_t	mtx_dgl;
-}			t_dongle;
+};
 
 // struct for table
-typedef struct s_table
+struct s_table
 {
 	t_run_state		state;
 	t_args			*args;
@@ -129,7 +133,7 @@ typedef struct s_table
 	bool			is_stop;
 	pthread_mutex_t	mtx_stop;
 	pthread_mutex_t	mtx_log;
-}				t_table;
+};
 
 // parse.c
 bool		parse_store_args(int argc, char **argv, t_args *args);

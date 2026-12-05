@@ -15,7 +15,7 @@ OBJS = $(SRCS:.c=.o)
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread
 
-.PHONY: all clean fclean
+.PHONY: all clean fclean re
 
 all: $(NAME)
 
